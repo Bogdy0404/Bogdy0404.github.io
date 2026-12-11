@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrei-Bogdan Dragu — Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Andrei-Bogdan Dragu — Electronics, Telecommunications & IT student at UNSTPB. Backend software, computer vision, relational databases, and autonomous robotics." />
+
+  <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — LIGHT DEFAULT / MATTE DARK MODE
+       ========================================================= */
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --ink: #111111;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent: #1D4ED8;
+      --row-hover: #F4F4F5;
+      --tag-bg: #F4F4F5;
+      --backdrop: rgba(17, 17, 17, 0.35);
+
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E0E10;
+      --surface: #161619;
+      --ink: #F4F4F5;
+      --ink-secondary: #A1A1AA;
+      --ink-muted: #71717A;
+      --border: #27272A;
+      --border-strong: #3F3F46;
+      --accent: #60A5FA;
+      --row-hover: #18181B;
+      --tag-bg: #1C1C20;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+
+    /* =========================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    h1, h2, h3, h4, p, ul, dl, dt, dd {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    /* =========================================================
+       LAYOUT: ASYMMETRIC 2-COLUMN DESKTOP
+       ========================================================= */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* =========================================================
+       LEFT STICKY SIDEBAR
+       ========================================================= */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      padding: 52px 32px 36px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+
+    .identity h1 {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .identity .subtitle {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    .identity .location {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .identity .bio {
+      margin-top: 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    /* Vertical Section Navigation */
+    .side-nav {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      width: fit-content;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .side-nav a .nav-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .side-nav a:hover {
+      color: var(--ink);
+    }
+
+    .side-nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .side-nav a.active .nav-idx {
+      color: var(--accent);
+    }
+
+    /* Sidebar Footer Links & Theme Toggle */
+    .sidebar-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .external-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .external-links a {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0;
+      transition: color 0.15s ease;
+    }
+
+    .external-links a:hover {
+      color: var(--accent);
+    }
+
+    .external-links .arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .external-links a:hover .arrow {
+      color: var(--accent);
+    }
+
+    .theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .theme-toggle {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      padding: 2px 0;
+      border-bottom: 1px solid var(--border-strong);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* =========================================================
+       RIGHT MAIN CONTENT COLUMN
+       ========================================================= */
+    .content {
+      padding: 52px 0 44px;
+      min-width: 0;
+    }
+
+    .section {
+      padding-bottom: 56px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      margin-bottom: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+    }
+
+    .subsection-title {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 36px 0 16px;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* =========================================================
+       SECTION 1: SELECTED PROJECTS (EDITORIAL INDEX)
+       ========================================================= */
+    .project-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 14px;
+      padding: 20px 12px;
+      margin: 0 -12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .project-row:hover {
+      background-color: var(--row-hover);
+    }
+
+    .project-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 3px;
+    }
+
+    .project-main {
+      min-width: 0;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .role-badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--accent);
+      background-color: var(--tag-bg);
+      border: 1px solid var(--border-strong);
+      padding: 1px 6px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .project-row:hover .project-title {
+      color: var(--accent);
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .project-summary {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      max-width: 650px;
+    }
+
+    .project-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background-color: var(--tag-bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .project-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .action-link {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .action-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .action-link.secondary {
+      color: var(--ink-secondary);
+    }
+
+    .action-link.secondary:hover {
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       SECTION 2: LEADERSHIP & COMPETITION AWARDS TABLE
+       ========================================================= */
+    .chrono-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .chrono-item {
+      display: grid;
+      grid-template-columns: 155px minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chrono-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 2px;
+      line-height: 1.5;
+    }
+
+    .chrono-date .sub-date {
+      display: block;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .chrono-role {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .chrono-org {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .chrono-text {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    /* Editorial Awards Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .awards-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .awards-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 12px 12px 10px 0;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .awards-table td {
+      padding: 12px 12px 12px 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .awards-table td.col-season {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .awards-table td.col-event {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .awards-table td.col-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       SECTION 3: SKILLS, EDUCATION & ADDITIONAL
+       ========================================================= */
+    .stack-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 195px minmax(0, 1fr);
+      gap: 24px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .stack-key {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .stack-val {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       MINIMAL FOOTER
+       ========================================================= */
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      padding-bottom: 20px;
+    }
+
+    /* =========================================================
+       SLIDE-OVER DETAIL DRAWER
+       ========================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 580px;
+      background-color: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      position: sticky;
+      top: 0;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 2;
+    }
+
+    .drawer-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .drawer-close {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .drawer-close:hover {
+      color: var(--ink);
+      border-color: var(--ink-secondary);
+    }
+
+    .drawer-body {
+      padding: 26px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .drawer-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .drawer-actions {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    /* Optional Media Slot inside Drawer */
+    .drawer-media-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      overflow: hidden;
+    }
+
+    .drawer-media-wrap img,
+    .drawer-media-wrap video {
+      width: 100%;
+      max-height: 320px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background-color: var(--bg);
+    }
+
+    .gallery-placeholder {
+      padding: 28px 20px;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .gallery-placeholder-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 2px 6px;
+    }
+
+    .gallery-placeholder-path {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--surface);
+      padding: 2px 6px;
+      word-break: break-all;
+    }
+
+    .gallery-placeholder-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      background-color: var(--surface);
+      padding: 2px 6px;
+    }
+
+    .gallery-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      background-color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-caption {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      flex: 1 1 220px;
+    }
+
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .gallery-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      background-color: var(--bg);
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gallery-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .gallery-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--surface);
+      font-weight: 500;
+    }
+
+    .drawer-block {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .drawer-block h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .drawer-block p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .drawer-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-bullets li {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .drawer-bullets li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 900px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 20px;
+      }
+
+      .sidebar {
+        position: static;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 36px 0 24px;
+      }
+
+      .side-nav {
+        margin-top: 22px;
+        flex-direction: row;
+        gap: 20px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .side-nav a {
+        white-space: nowrap;
+      }
+
+      .sidebar-footer {
+        margin-top: 22px;
+        padding-top: 16px;
+      }
+
+      .external-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .external-links a {
+        gap: 6px;
+      }
+
+      .content {
+        padding: 36px 0 32px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .chrono-item,
+      .stack-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .project-row {
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+        padding: 18px 6px;
+        margin: 0 -6px;
+      }
+
+      .drawer-header,
+      .drawer-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- =========================================================
+         LEFT STICKY SIDEBAR
+         ========================================================= -->
+    <aside class="sidebar">
+      <div>
+        <header class="identity">
+          <h1>Andrei-Bogdan Dragu</h1>
+          <p class="subtitle">Electronics, Telecommunications &amp; IT — UNSTPB (Year 3, English Track)</p>
+          <p class="location">Bucharest, Romania &middot; +40 763 773 770</p>
+          <p class="bio">
+            Undergraduate engineering student building backend software, computer vision pipelines, relational databases, and autonomous competition robots. Currently President of H-Tech Robotics Association and mentoring FIRST Tech Challenge teams.
+          </p>
+        </header>
+
+        <nav class="side-nav" aria-label="Section navigation">
+          <a href="#projects" class="active" data-nav="projects"><span class="nav-idx">01.</span>Projects</a>
+          <a href="#leadership" data-nav="leadership"><span class="nav-idx">02.</span>Leadership &amp; FTC</a>
+          <a href="#skills-education" data-nav="skills-education"><span class="nav-idx">03.</span>Skills &amp; Education</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="external-links">
+          <a href="mailto:bogdandragu04@gmail.com">
+            <span>Email</span><span class="arrow">&#8599;</span>
+          </a>
+          <a href="https://github.com/Bogdy0404" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span><span class="arrow">&#8599;</span>
+          </a>
+          <a href="./Andrei_Bogdan_Dragu_CV.pdf" target="_blank" rel="noopener noreferrer">
+            <span>Download CV (PDF)</span><span class="arrow">&#8599;</span>
+          </a>
+        </div>
+
+        <div class="theme-row">
+          <span>Theme</span>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle Light and Dark mode">
+            Light / Dark
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+         RIGHT MAIN CONTENT COLUMN
+         ========================================================= -->
+    <main class="content">
+      <!-- SECTION 1: SELECTED PROJECTS -->
+      <section id="projects" class="section">
+        <div class="section-header">
+          <h2 class="section-title">01 / Selected Projects</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" type="button">All (10)</button>
+            <button class="filter-btn" data-filter="software" type="button">Software &amp; Data (5)</button>
+            <button class="filter-btn" data-filter="hardware" type="button">Robotics &amp; Hardware (5)</button>
+          </div>
+        </div>
+
+        <div id="project-list" class="project-list">
+          <!-- Populated from the PROJECTS array in the script below -->
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEADERSHIP, MENTORSHIP & COMPETITION TRACK RECORD -->
+      <section id="leadership" class="section">
+        <div class="section-header">
+          <h2 class="section-title">02 / Leadership, Mentorship &amp; Competition Track Record</h2>
+        </div>
+
+        <div class="chrono-list">
+          <article class="chrono-item">
+            <div class="chrono-date">
+              Nov 2025 &mdash; Present
+              <span class="sub-date">Mentor: 2024 &mdash; Present</span>
+              <span class="sub-date">Member: 2022 &mdash; 2024</span>
+            </div>
+            <div>
+              <h3 class="chrono-role">President &amp; FTC Mentor</h3>
+              <p class="chrono-org">H-Tech Robotics Association (Team #19099)</p>
+              <p class="chrono-text">
+                Lead association operations, procurement, budgets, and sponsor partnerships while coordinating 12 core team members and ~30 volunteers. Mentor high-school students across mechanical design, software, and competition strategy, and organize STEM outreach workshops for youth and partner NGOs (Red Cross, Save the Children, Casa Bună). Previously served as competition driver, hardware builder, Engineering Portfolio contributor, and jury presenter (2022–2024).
+              </p>
+            </div>
+          </article>
+
+          <article class="chrono-item">
+            <div class="chrono-date">2026 &mdash; Present</div>
+            <div>
+              <h3 class="chrono-role">Technical Mentor</h3>
+              <p class="chrono-org">Eastern Foxes (FTC Team #19098)</p>
+              <p class="chrono-text">
+                Provide technical coaching and project oversight for a 12-member team (~30 volunteers) across robot architecture, fabrication, and competition readiness.
+              </p>
+            </div>
+          </article>
+
+          <article class="chrono-item">
+            <div class="chrono-date">2024 &mdash; 2025</div>
+            <div>
+              <h3 class="chrono-role">Technical Mentor</h3>
+              <p class="chrono-org">Hansei Junior (FTC Team #25841)</p>
+              <p class="chrono-text">
+                Mentored a rookie FTC team from the ground up to win the Think Award and Finalist Alliance – Captain at the FTC Italy Championship.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">Competition Awards</h3>
+        <div class="table-wrap">
+          <table class="awards-table">
+            <thead>
+              <tr>
+                <th>Season</th>
+                <th>Competition / Team</th>
+                <th>Role</th>
+                <th>Awards</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-season">2026</td>
+                <td class="col-event">RobotChallenge 2026 (Beijing)</td>
+                <td class="col-role">Competitor (Nano, Micro, Mini Sumo)</td>
+                <td>Bronze Award (Mini Sumo); 2&times; First Prize, 2&times; Second Prize, 2&times; Third Prize</td>
+              </tr>
+              <tr>
+                <td class="col-season">2025–2026</td>
+                <td class="col-event">FTC DECODE &mdash; H-Tech #19099</td>
+                <td class="col-role">President &amp; Mentor</td>
+                <td>Design Award 2nd Place (Romania Championship); Connect Award (Romania South League Tournament)</td>
+              </tr>
+              <tr>
+                <td class="col-season">2024–2025</td>
+                <td class="col-event">FTC INTO THE DEEP &mdash; Hansei Junior #25841</td>
+                <td class="col-role">Mentor (Rookie Team)</td>
+                <td>Think Award &amp; Finalist Alliance – Captain (FTC Italy Championship)</td>
+              </tr>
+              <tr>
+                <td class="col-season">2024–2025</td>
+                <td class="col-event">FTC INTO THE DEEP &mdash; H-Tech #19099</td>
+                <td class="col-role">Mentor</td>
+                <td>Think Award 2nd Place (European Premier Event); Design Award 2nd Place (Romania Championship); Connect Award (South Romania League Tournament)</td>
+              </tr>
+              <tr>
+                <td class="col-season">2023–2024</td>
+                <td class="col-event">FTC CENTERSTAGE &mdash; H-Tech #19099</td>
+                <td class="col-role">Member</td>
+                <td>Think Award 2nd Place (Romania National Championship); Motivate Award (RO #1 Bucharest)</td>
+              </tr>
+              <tr>
+                <td class="col-season">2022–2023</td>
+                <td class="col-event">FTC POWERPLAY &mdash; H-Tech #19099</td>
+                <td class="col-role">Member</td>
+                <td>Think Award 3rd Place (RO Bucharest #2 Qualifying Tournament)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TECHNICAL SKILLS, EDUCATION & ADDITIONAL -->
+      <section id="skills-education" class="section">
+        <div class="section-header">
+          <h2 class="section-title">03 / Technical Skills, Education &amp; Additional</h2>
+        </div>
+
+        <dl class="stack-list">
+          <div class="stack-row">
+            <dt class="stack-key">Software &amp; Data</dt>
+            <dd class="stack-val">Python, C/C++, SQL (MySQL, SQLite), FastAPI, SQLAlchemy, REST APIs, Pytest, Ruff, Git, GitHub Actions CI, Docker, MATLAB &amp; Simulink</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">AI &amp; Automation</dt>
+            <dd class="stack-val">YOLO, ONNX Runtime, OpenCV, TensorFlow (Google Colab), Browser Automation</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">Embedded &amp; Hardware</dt>
+            <dd class="stack-val">KiCad (Schematic &amp; PCB Layout), Teensy / 8051 Microcontrollers, Verilog (Vivado), LTspice, IR/Sensor Integration, PID Control</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">CAD, Fabrication &amp; Networking</dt>
+            <dd class="stack-val">Onshape, Blender, CNC Milling, 3D Printing, Technical Drawings, Networking Basics (IP, AP/Mesh, Troubleshooting), macOS/Linux CLI</dd>
+          </div>
+        </dl>
+
+        <h3 class="subsection-title">Education</h3>
+        <div class="chrono-list">
+          <article class="chrono-item">
+            <div class="chrono-date">2024 &mdash; 2028</div>
+            <div>
+              <h3 class="chrono-role">National University of Science and Technology POLITEHNICA Bucharest (UNSTPB)</h3>
+              <p class="chrono-org">B.Sc. in Electronics, Telecommunications &amp; Information Technology (ETTI, English-taught track) &middot; Year 3</p>
+              <p class="chrono-text">
+                Relevant Coursework: OOP, Data Structures &amp; Algorithms (SDA), Databases, Digital Integrated Circuits (CID), Signals &amp; Systems.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">Languages &amp; Interests</h3>
+        <dl class="stack-list">
+          <div class="stack-row">
+            <dt class="stack-key">Languages</dt>
+            <dd class="stack-val">Romanian (Native), English (C1 — English-taught B.Sc.), German (Basic / Conversational basics)</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">Courses &amp; Interests</dt>
+            <dd class="stack-val">MATLAB &amp; Simulink coursework, Motorsport Engineering &amp; F1 Aerodynamics, Data Analytics</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- MINIMAL FOOTER -->
+      <footer class="site-footer">
+        <span>&copy; 2026 Andrei-Bogdan Dragu &middot; Hosted on GitHub Pages</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER PROJECT DETAIL DRAWER
+       ========================================================= -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="project-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <span id="drawer-kicker" class="drawer-kicker"></span>
+      <button id="drawer-close" class="drawer-close" type="button">Close [Esc]</button>
+    </div>
+
+    <div class="drawer-body">
+      <div>
+        <h3 id="drawer-title" class="drawer-title"></h3>
+        <div id="drawer-actions" class="drawer-actions"></div>
+      </div>
+
+      <!-- Optional media slot: renders image if present in assets/, falls back cleanly if missing -->
+      <div id="drawer-media-container"></div>
+
+      <div class="drawer-block">
+        <h4>Overview</h4>
+        <p id="drawer-overview"></p>
+      </div>
+
+      <div id="drawer-contribution-block" class="drawer-block" style="display: none;">
+        <h4>My Contribution</h4>
+        <p id="drawer-contribution"></p>
+      </div>
+
+      <div class="drawer-block">
+        <h4>Implementation &amp; Architecture</h4>
+        <p id="drawer-implementation"></p>
+      </div>
+
+      <div class="drawer-block">
+        <h4>Key Technical Details / Outcomes</h4>
+        <ul id="drawer-outcomes" class="drawer-bullets"></ul>
+      </div>
+
+      <div class="drawer-block">
+        <h4>Tech Stack</h4>
+        <div id="drawer-tags" class="tag-row"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, FILTERING, DRAWER, THEME & SCROLLSPY
+       ========================================================= -->
+  <script>
+    /**
+     * =========================================================
+     * PROJECTS DATA — EDIT DIRECTLY HERE
+     * =========================================================
+     * To display a screenshot, diagram, or GIF for a project:
+     * 1. Create an `assets/` folder in the root of your GitHub Pages repo.
+     * 2. Drop the matching file (e.g. `assets/anpr-engine.gif`) into it.
+     * If the file is not uploaded yet, the drawer automatically hides the
+     * broken image and shows a discreet mono note.
+     */
+    const PROJECTS = [
+      {
+        id: 'smart-parking-api',
+        index: '01',
+        title: 'Smart Parking API',
+        category: 'software',
+        categoryLabel: 'Software & Data',
+        year: '2026',
+        github: 'https://github.com/Bogdy0404/smart-parking-api',
+        summary: 'Containerized RESTful backend service managing parking lot access, spot availability, and automated fee calculation.',
+        tags: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Docker', 'Pytest', 'GitHub Actions'],
+        media: [
+          { src: 'assets/smart-parking-swagger.png', type: 'image', caption: 'FastAPI Swagger UI (/docs) endpoint overview' },
+          { src: 'assets/smart-parking-ci.png', type: 'image', caption: 'Automated pytest & Ruff linting workflow in GitHub Actions' }
+        ],
+        overview: 'RESTful backend service designed to manage parking lot vehicle entry and exit events, live spot availability tracking, and automated tariff calculation.',
+        implementation: 'Built with FastAPI and SQLAlchemy ORM backed by SQLite, packaged with Docker for reproducible local deployment and consistent runtime environments.',
+        outcomes: [
+          'Structured REST endpoints for vehicle check-in/check-out, slot status, and fee calculation.',
+          'Automated pytest unit test suite and Ruff linting enforced via GitHub Actions CI.'
+        ]
+      },
+      {
+        id: 'anpr-engine',
+        index: '02',
+        title: 'ANPR Engine',
+        category: 'software',
+        categoryLabel: 'Software & Data',
+        year: '2026',
+        github: 'https://github.com/Bogdy0404/anpr-engine',
+        summary: 'Modular Python license plate detection and recognition CLI supporting images, video files, and webcam streams.',
+        tags: ['Python', 'YOLO', 'ONNX Runtime', 'OpenCV', 'Pytest', 'Ruff', 'GitHub Actions'],
+        media: [
+          { src: 'assets/anpr-detection.gif', type: 'image', caption: 'License plate bounding box detection and OCR pipeline output' }
+        ],
+        overview: 'End-to-end Automatic Number Plate Recognition pipeline supporting static images, recorded video files, and live webcam feeds through a command-line interface.',
+        implementation: 'Combines YOLO inference via ONNX Runtime and OpenCV image processing for plate localization and OCR extraction, organized as a modular Python CLI package.',
+        outcomes: [
+          'Supports multiple input sources (images, video files, webcam streams) from a single CLI entry point.',
+          'Backed by pytest unit tests, strict Ruff linting, and automated GitHub Actions CI checks.'
+        ]
+      },
+      {
+        id: 'online-movie-marketplace',
+        index: '03',
+        title: 'Online Movie Marketplace — Relational Database',
+        category: 'software',
+        categoryLabel: 'Software & Data',
+        year: '2026',
+        github: '',
+        summary: 'Normalized 6-table MySQL (InnoDB) schema with automated sales aggregation triggers and multi-table reporting views.',
+        tags: ['MySQL', 'SQL', 'EER Modeling', 'Triggers', 'Views'],
+        media: [
+          { src: 'assets/movie-marketplace-eer.png', type: 'image', caption: 'Normalized 6-table EER diagram from MySQL Workbench' }
+        ],
+        overview: 'Normalized relational database modeling an online movie marketplace covering buyers, movies, multi-director relationships (M:N), payment transactions, and customer reviews.',
+        implementation: 'Designed and documented via a MySQL Workbench EER diagram across 6 InnoDB tables (buyers, directors, movies, director_movies, payments, reviews) with foreign keys, composite UNIQUE constraints, and CHECK validations.',
+        outcomes: [
+          'Enforced data integrity with composite UNIQUE keys (title + release_year; one review per buyer/movie) and CHECK constraints (rating 1–5).',
+          'Automated director revenue aggregation via an AFTER INSERT trigger (update_director_total_sales) on payments.',
+          'Built reporting views (director_movie_sales_view, movie_catalog_view) for multi-table sales and catalog queries.'
+        ]
+      },
+      {
+        id: 'booking-automation',
+        index: '04',
+        title: 'Automated Resource Booking & Scheduling Tool',
+        category: 'software',
+        categoryLabel: 'Software & Data',
+        year: '2026',
+        github: '',
+        summary: 'Python browser-automation script executing scheduled, time-sensitive resource reservations with automated session handling.',
+        tags: ['Python', 'Browser Automation', 'Scheduling', 'Error Handling'],
+        media: [
+          { src: 'assets/scheduler-flow.png', type: 'image', caption: 'Execution flow and error-recovery architecture' }
+        ],
+        overview: 'Unattended Python browser-automation utility engineered to execute recurring, time-sensitive resource reservation workflows reliably.',
+        implementation: 'Implements automated authentication and session management, explicit DOM state verification prior to interactions, retry/fallback logic, and structured execution logging.',
+        outcomes: [
+          'Handles scheduled execution windows without manual intervention.',
+          'Produces structured diagnostic logs to track state transitions and recover from transient web errors.'
+        ]
+      },
+      {
+        id: 'ftc-object-detection',
+        index: '05',
+        title: 'FTC Object Detection Pipeline',
+        category: 'software',
+        categoryLabel: 'Software & Data',
+        year: '2024',
+        github: '',
+        summary: 'Custom TensorFlow object detection model trained on a manually labeled ~2,000-image dataset for autonomous robot navigation.',
+        tags: ['Python', 'TensorFlow', 'Google Colab', 'Computer Vision'],
+        media: [
+          { src: 'assets/ftc-object-detection.jpg', type: 'image', caption: 'TensorFlow inference results with bounding boxes and confidence scores' }
+        ],
+        overview: 'Custom computer vision object detection pipeline built to identify FIRST Tech Challenge game elements during autonomous competition routines.',
+        implementation: 'Curated and manually labeled a dataset of approximately 2,000 images covering varied arena lighting conditions and camera angles, then trained and evaluated the TensorFlow model in Google Colab.',
+        outcomes: [
+          'Built a ~2,000-image labeled dataset tailored to competition field conditions.',
+          'Integrated model inference into autonomous robot routines for game-element recognition.'
+        ]
+      },
+      {
+        id: 'ftc-swerve-robot',
+        index: '06',
+        title: 'FTC Swerve Robot — Team #19099 H-Tech',
+        badge: 'Team Project · Technical Mentor',
+        category: 'hardware',
+        categoryLabel: 'Robotics & Hardware',
+        year: '2025–2026',
+        github: '',
+        summary: 'Modular <10.5 kg competition robot (DECODE) featuring a 303×330 mm V2 Swerve chassis, Pinpoint + Limelight AprilTag localization, and P2P autonomous control.',
+        tags: ['Onshape CAD', 'CNC Machining', 'Swerve Kinematics', 'PID / P2P', 'Limelight 3A'],
+        media: [
+          { src: 'assets/swerve-robot-v3.jpg', type: 'image', caption: 'Robot V3 complete assembly / CAD overview (H-Tech #19099)' },
+          { src: 'assets/swerve-vs-mecanum-graph.png', type: 'image', caption: 'Experimental velocity & acceleration comparison: Swerve vs. Mecanum' },
+          { src: 'assets/swerve-module-cad.png', type: 'image', caption: 'Swerve V2 pod CAD & CNC-machined aluminum structural plate' }
+        ],
+        overview: 'Modular FIRST Tech Challenge competition robot (<10.5 kg, 303×330 mm V2 Swerve chassis) developed by Team #19099 H-Tech for the 2025–2026 DECODE season, experimentally benchmarked against Mecanum (~1.6 m/s vs. ~1.0 m/s).',
+        contribution: 'Optimized 3D mechanical parts in Onshape CAD, CNC-machined structural aluminum plates and components, mechanically refined the swerve modules (tolerances, axial constraints, friction reduction), and helped coordinate the software/control architecture as part of a collective team effort.',
+        implementation: 'Refined the drivetrain gear ratio from theoretical 5.67:1 to experimental 6.92:1. Control architecture combines swerve kinematics with LowPass filters and SlewRate limiters, goBilda Pinpoint odometry corrected via Limelight 3A AprilTags, P2P (PID to Point) autonomous navigation, and turret/launcher control (PID + kS / kV).',
+        outcomes: [
+          'Experimentally validated ~1.6 m/s top speed and superior acceleration over Mecanum (~1.0 m/s).',
+          'Awarded Design Award 2nd Place (Romania Championship) and Connect Award (Romania South League Tournament).'
+        ]
+      },
+      {
+        id: 'autonomous-sumo-robots',
+        index: '07',
+        title: 'Autonomous Sumo Robots — RobotChallenge 2026 (Beijing)',
+        category: 'hardware',
+        categoryLabel: 'Robotics & Hardware',
+        year: '2026',
+        github: '',
+        summary: 'Autonomous Nano, Micro, and Mini Sumo combat robots awarded Bronze (Mini Sumo) and 6 category prizes in Beijing.',
+        tags: ['Embedded C/C++', 'Sensors', 'Robotics', 'RobotChallenge 2026'],
+        media: [
+          { src: 'assets/robotchallenge-beijing.jpg', type: 'image', caption: 'RobotChallenge 2026 Beijing competition' },
+          { src: 'assets/mini-sumo-closeup.jpg', type: 'image', caption: 'Mini Sumo chassis, blade, and sensor array detail' }
+        ],
+        overview: 'Autonomous combat robots engineered, assembled, and programmed to compete across Nano, Micro, and Mini Sumo divisions at RobotChallenge 2026 in Beijing, China.',
+        implementation: 'Combined compact mechanical chassis design, optical and distance sensor integration, and embedded C/C++ control logic tailored to strict weight and size constraints.',
+        outcomes: [
+          'Awarded Bronze Award in the Mini Sumo category at RobotChallenge 2026 (Beijing).',
+          'Earned 6 additional category prizes: 2× First Prize, 2× Second Prize, and 2× Third Prize across Nano, Micro, and Mini Sumo.'
+        ]
+      },
+      {
+        id: 'line-follower-robot',
+        index: '08',
+        title: 'High-Speed Autonomous Line Follower',
+        category: 'hardware',
+        categoryLabel: 'Robotics & Hardware',
+        year: '2026',
+        github: '',
+        summary: 'Custom KiCad PCB, 16-sensor IR array, Teensy microcontroller, and EDF downforce system with PID line-tracking firmware.',
+        tags: ['KiCad', 'PCB Design', 'Teensy', 'C/C++', 'PID Control', 'EDF'],
+        media: [
+          { src: 'assets/line-follower-robot.jpg', type: 'image', caption: 'Assembled Line Follower prototype with EDF suction unit' },
+          { src: 'assets/line-follower-pcb.png', type: 'image', caption: 'Custom KiCad PCB layout integrating 16-sensor IR array & Teensy' }
+        ],
+        overview: 'High-speed autonomous line follower robot engineered around a custom PCB and active aerodynamic downforce for cornering stability.',
+        implementation: 'Designed a custom multi-layer PCB in KiCad integrating a 16-channel infrared sensor array, Teensy microcontroller, motor drivers, and an EDF suction downforce unit.',
+        outcomes: [
+          'Implemented sensor calibration and PID control firmware in C/C++ tuned for stable high-speed track following.',
+          'Integrated power distribution, sensing, and motor control onto a single custom KiCad board.'
+        ]
+      },
+      {
+        id: 'sim-racing-wheel',
+        index: '09',
+        title: 'Custom Formula-Style Sim-Racing Steering Wheel',
+        category: 'hardware',
+        categoryLabel: 'Robotics & Hardware',
+        year: '2025',
+        github: '',
+        summary: 'Mechanical steering wheel assembly combining CNC-machined 4 mm 5754 aluminum structure (Onshape) and 3D-printed ergonomic grips (Blender).',
+        tags: ['Onshape', 'Blender', 'CNC Milling', '3D Printing', '5754 Aluminum'],
+        media: [
+          { src: 'assets/sim-racing-wheel.jpg', type: 'image', caption: 'Finished steering wheel mounted on Moza R3 wheelbase' },
+          { src: 'assets/sim-racing-cad.png', type: 'image', caption: 'Onshape aluminum plate and Blender ergonomic grip models' }
+        ],
+        overview: 'Custom Formula-style mechanical steering wheel mod engineered for direct assembly onto a Moza R3 wheelbase.',
+        implementation: 'Modeled the structural faceplate parametrically in Onshape and machined it from 4 mm 5754 aluminum on a Shapeoko 5 Pro CNC router, paired with sculpted ergonomic grips modeled in Blender and 3D-printed.',
+        outcomes: [
+          'End-to-end CAD-to-fabrication workflow combining subtractive aluminum CNC milling and additive manufacturing.',
+          'Rigid mechanical fit designed to handle direct-drive wheelbase torque.'
+        ]
+      },
+      {
+        id: 'cad-cnc-electronics-builds',
+        index: '10',
+        title: 'CAD & Electronics Mini-Builds',
+        category: 'hardware',
+        categoryLabel: 'Robotics & Hardware',
+        year: '2025–2026',
+        github: '',
+        summary: 'Collection of focused engineering builds: F1 front wing aerodynamic CAD study, CNC pen plotter attachment, and linear voltage regulator.',
+        tags: ['CAD', 'CNC', 'Analog Electronics', 'LTspice', 'F1 Aerodynamics'],
+        media: [
+          { src: 'assets/f1-front-wing.png', type: 'image', caption: 'F1 Front Wing 3D CAD aerodynamic concept' },
+          { src: 'assets/cnc-plotter.jpg', type: 'image', caption: 'Custom CNC pen-plotter attachment test run' }
+        ],
+        overview: 'Three focused technical studies spanning aerodynamic CAD modeling, custom CNC tooling, and academic analog electronics.',
+        implementation: 'Completed independently across parametric 3D CAD, desktop CNC fabrication, and circuit simulation in LTspice.',
+        outcomes: [
+          'F1 Front Wing CAD Study: Parametric multi-element front wing modeling inspired by Formula 1 aerodynamics coursework.',
+          'CNC Pen Plotter Attachment: Custom mechanical toolhead enabling 2D vector drawing on a CNC router.',
+          'Linear Positive Voltage Regulator: Academic analog electronics project covering circuit topology, component sizing, LTspice simulation, load regulation, and thermal analysis.'
+        ]
+      }
+    ];
+
+    // DOM Elements
+    const projectListEl = document.getElementById('project-list');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const drawer = document.getElementById('project-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawerClose = document.getElementById('drawer-close');
+    const drawerKicker = document.getElementById('drawer-kicker');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerActions = document.getElementById('drawer-actions');
+    const drawerMediaContainer = document.getElementById('drawer-media-container');
+    const drawerOverview = document.getElementById('drawer-overview');
+    const drawerContributionBlock = document.getElementById('drawer-contribution-block');
+    const drawerContribution = document.getElementById('drawer-contribution');
+    const drawerImplementation = document.getElementById('drawer-implementation');
+    const drawerOutcomes = document.getElementById('drawer-outcomes');
+    const drawerTags = document.getElementById('drawer-tags');
+
+    // Render Editorial Project Index
+    function renderProjects(filter = 'all') {
+      const items = filter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === filter);
+
+      projectListEl.innerHTML = items.map((p) => {
+        const githubLink = p.github
+          ? `<a class="action-link secondary" href="${p.github}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">GitHub &#8599;</a>`
+          : '';
+        const badgeHtml = p.badge ? `<span class="role-badge">${p.badge}</span>` : '';
+        const tagsHtml = p.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+
+        return `
+          <article class="project-row" data-id="${p.id}" tabindex="0" role="button" aria-label="View details for ${p.title}">
+            <div class="project-index">${p.index}</div>
+            <div class="project-main">
+              <div class="project-top">
+                <h3 class="project-title">${p.title}${badgeHtml}</h3>
+                <span class="project-meta">${p.categoryLabel} &middot; ${p.year}</span>
+              </div>
+              <p class="project-summary">${p.summary}</p>
+              <div class="project-footer">
+                <div class="tag-row">${tagsHtml}</div>
+                <div class="project-actions">
+                  ${githubLink}
+                  <span class="action-link">Details &rarr;</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.project-row').forEach((row) => {
+        const open = () => {
+          const project = PROJECTS.find((p) => p.id === row.dataset.id);
+          if (project) openDrawer(project);
+        };
+        row.addEventListener('click', open);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // Render Multi-Media Gallery inside Drawer with graceful fallback
+    function renderGallery(project, activeIndex = 0) {
+      if (!project.media || project.media.length === 0) {
+        drawerMediaContainer.innerHTML = '';
+        drawerMediaContainer.style.display = 'none';
+        return;
+      }
+
+      const item = project.media[activeIndex] || project.media[0];
+      const fallbackHtml = `
+        <div class="gallery-placeholder" style="display: none;">
+          <span class="gallery-placeholder-tag">Media Slot · ${activeIndex + 1} / ${project.media.length}</span>
+          <span class="gallery-placeholder-path">${item.src}</span>
+          <span class="gallery-placeholder-note">Drop this file into your repository's assets/ folder to display.</span>
+        </div>
+      `;
+
+      const mediaTag = item.type === 'video'
+        ? `<video src="${item.src}" autoplay loop muted playsinline onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>`
+        : `<img src="${item.src}" alt="${item.caption}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`;
+
+      const navHtml = project.media.length > 1
+        ? `<div class="gallery-nav">${project.media.map((_, idx) => `
+            <button type="button" class="gallery-btn ${idx === activeIndex ? 'active' : ''}" data-idx="${idx}">0${idx + 1}</button>
+          `).join('')}</div>`
+        : '';
+
+      drawerMediaContainer.innerHTML = `
+        <div class="drawer-media-wrap">
+          ${mediaTag}
+          ${fallbackHtml}
+          <div class="gallery-footer">
+            <span class="gallery-caption">${item.caption}</span>
+            ${navHtml}
+          </div>
+        </div>
+      `;
+      drawerMediaContainer.style.display = 'block';
+
+      drawerMediaContainer.querySelectorAll('.gallery-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderGallery(project, Number(btn.dataset.idx));
+        });
+      });
+    }
+
+    // Open Slide-Over Detail Drawer
+    function openDrawer(project) {
+      drawerKicker.textContent = `${project.index} / ${project.categoryLabel} · ${project.year}${project.badge ? ' · ' + project.badge : ''}`;
+      drawerTitle.textContent = project.title;
+
+      if (project.github) {
+        drawerActions.innerHTML = `<a class="action-link" href="${project.github}" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>`;
+        drawerActions.style.display = 'flex';
+      } else {
+        drawerActions.innerHTML = '';
+        drawerActions.style.display = 'none';
+      }
+
+      renderGallery(project, 0);
+
+      drawerOverview.textContent = project.overview;
+
+      if (project.contribution) {
+        drawerContribution.textContent = project.contribution;
+        drawerContributionBlock.style.display = 'block';
+      } else {
+        drawerContribution.textContent = '';
+        drawerContributionBlock.style.display = 'none';
+      }
+
+      drawerImplementation.textContent = project.implementation;
+      drawerOutcomes.innerHTML = project.outcomes.map((item) => `<li>${item}</li>`).join('');
+      drawerTags.innerHTML = project.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+
+      backdrop.classList.add('open');
+      drawer.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove('open');
+      drawer.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    drawerClose.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // Category Filter Tabs
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Light / Dark Mode Toggle (Default: Light, persisted in localStorage)
+    const themeToggle = document.getElementById('theme-toggle');
+    const rootEl = document.documentElement;
+
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') {
+        rootEl.setAttribute('data-theme', 'dark');
+      }
+    } catch (err) {}
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = rootEl.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        rootEl.removeAttribute('data-theme');
+        try { localStorage.setItem('portfolio-theme', 'light'); } catch (err) {}
+      } else {
+        rootEl.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('portfolio-theme', 'dark'); } catch (err) {}
+      }
+    });
+
+    // Active Section Highlight on Scroll
+    const navLinks = document.querySelectorAll('.side-nav a');
+    const sections = ['projects', 'leadership', 'skills-education']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.dataset.nav === id);
+            });
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Initial Render
+    renderProjects('all');
+  </script>
+</body>
+</html>
