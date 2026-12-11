@@ -24,6 +24,9 @@
       --border: #E4E4E7;
       --border-strong: #D4D4D8;
       --accent: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --chart-secondary: #64748B;
+      --ci-green: #15803D;
       --row-hover: #F4F4F5;
       --tag-bg: #F4F4F5;
       --backdrop: rgba(17, 17, 17, 0.35);
@@ -41,6 +44,9 @@
       --border: #27272A;
       --border-strong: #3F3F46;
       --accent: #60A5FA;
+      --accent-soft: #172554;
+      --chart-secondary: #94A3B8;
+      --ci-green: #4ADE80;
       --row-hover: #18181B;
       --tag-bg: #1C1C20;
       --backdrop: rgba(0, 0, 0, 0.65);
@@ -98,12 +104,12 @@
        LAYOUT: ASYMMETRIC 2-COLUMN DESKTOP
        ========================================================= */
     .page-shell {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 28px;
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 64px;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 60px;
       align-items: start;
     }
 
@@ -114,7 +120,7 @@
       position: sticky;
       top: 0;
       min-height: 100vh;
-      padding: 52px 32px 36px 0;
+      padding: 48px 30px 32px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -145,7 +151,7 @@
     }
 
     .identity .bio {
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--ink-secondary);
@@ -153,7 +159,7 @@
 
     /* Vertical Section Navigation */
     .side-nav {
-      margin-top: 34px;
+      margin-top: 30px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -191,20 +197,90 @@
       color: var(--accent);
     }
 
-    /* Sidebar Footer Links & Theme Toggle */
+    /* Sidebar Footer: Contact & Utility Actions */
     .sidebar-footer {
-      margin-top: 40px;
-      padding-top: 20px;
+      margin-top: 36px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .contact-primary {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      word-break: break-all;
+      transition: color 0.15s ease;
+    }
+
+    .contact-primary:hover {
+      color: var(--accent);
+    }
+
+    .contact-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .contact-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .util-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      color: var(--ink-secondary);
+      background-color: var(--tag-bg);
+      border: 1px solid var(--border-strong);
+      padding: 4px 7px;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .util-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .util-btn.copied {
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     .external-links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     .external-links a {
@@ -260,18 +336,18 @@
        RIGHT MAIN CONTENT COLUMN
        ========================================================= */
     .content {
-      padding: 52px 0 44px;
+      padding: 48px 0 44px;
       min-width: 0;
     }
 
     .section {
-      padding-bottom: 56px;
-      margin-bottom: 52px;
+      padding-bottom: 52px;
+      margin-bottom: 48px;
       border-bottom: 1px solid var(--border);
     }
 
     .section:last-of-type {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .section-header {
@@ -299,7 +375,7 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
-      margin: 36px 0 16px;
+      margin: 34px 0 14px;
     }
 
     /* Filter Tabs */
@@ -462,7 +538,7 @@
     }
 
     /* =========================================================
-       SECTION 2: LEADERSHIP & COMPETITION AWARDS TABLE
+       SECTION 2: LEADERSHIP & FTC AWARDS TABLE
        ========================================================= */
     .chrono-list {
       border-top: 1px solid var(--border);
@@ -555,14 +631,8 @@
       color: var(--ink);
     }
 
-    .awards-table td.col-role {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
     /* =========================================================
-       SECTION 3: SKILLS, EDUCATION & ADDITIONAL
+       SECTION 3: EDUCATION, SKILLS & LANGUAGES
        ========================================================= */
     .stack-list {
       border-top: 1px solid var(--border);
@@ -629,7 +699,7 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      max-width: 580px;
+      max-width: 590px;
       background-color: var(--surface);
       border-left: 1px solid var(--border);
       z-index: 60;
@@ -654,7 +724,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      z-index: 2;
+      z-index: 3;
     }
 
     .drawer-kicker {
@@ -701,26 +771,42 @@
       font-size: 12.5px;
     }
 
-    /* Optional Media Slot inside Drawer */
-    .drawer-media-wrap {
+    /* Stable Fixed-Aspect-Ratio Media Gallery (Zero Layout Shift) */
+    .drawer-gallery {
       width: 100%;
       border: 1px solid var(--border);
       background-color: var(--bg);
       overflow: hidden;
     }
 
-    .drawer-media-wrap img,
-    .drawer-media-wrap video {
+    .media-stage {
+      position: relative;
       width: 100%;
-      max-height: 320px;
-      height: auto;
-      display: block;
-      object-fit: contain;
+      aspect-ratio: 16 / 10;
       background-color: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-stage-item {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      opacity: 1;
+      transition: opacity 0.14s ease;
+    }
+
+    .media-stage-item.is-fading {
+      opacity: 0;
     }
 
     .gallery-placeholder {
-      padding: 28px 20px;
+      width: 100%;
+      height: 100%;
+      padding: 24px 22px;
       background-color: var(--bg);
       background-image:
         linear-gradient(to right, var(--border) 1px, transparent 1px),
@@ -728,8 +814,15 @@
       background-size: 20px 20px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: flex-start;
-      gap: 6px;
+      gap: 8px;
+      opacity: 1;
+      transition: opacity 0.14s ease;
+    }
+
+    .gallery-placeholder.is-fading {
+      opacity: 0;
     }
 
     .gallery-placeholder-tag {
@@ -740,16 +833,17 @@
       color: var(--accent);
       background-color: var(--surface);
       border: 1px solid var(--border-strong);
-      padding: 2px 6px;
+      padding: 2px 7px;
     }
 
     .gallery-placeholder-path {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--ink);
       background-color: var(--surface);
-      padding: 2px 6px;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
       word-break: break-all;
     }
 
@@ -771,17 +865,32 @@
       flex-wrap: wrap;
     }
 
+    .gallery-meta-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .gallery-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .gallery-caption {
       font-size: 12.5px;
       color: var(--ink-secondary);
       line-height: 1.45;
-      flex: 1 1 220px;
     }
 
-    .gallery-nav {
+    .gallery-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -792,7 +901,7 @@
       border: 1px solid var(--border);
       padding: 3px 8px;
       background-color: var(--bg);
-      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
     }
 
     .gallery-btn:hover {
@@ -800,11 +909,153 @@
       border-color: var(--border-strong);
     }
 
-    .gallery-btn.active {
+    .gallery-btn.is-active {
       color: var(--accent);
       border-color: var(--accent);
       background-color: var(--surface);
       font-weight: 500;
+    }
+
+    /* Native Interactive SVG Chart (Theme-Aware) */
+    .swerve-chart-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      padding: 10px 14px 8px;
+      opacity: 1;
+      transition: opacity 0.14s ease;
+    }
+
+    .swerve-chart-wrap.is-fading {
+      opacity: 0;
+    }
+
+    .swerve-chart-topbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .swerve-chart-readout {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .swerve-chart-readout strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .swerve-chart-readout .delta-accent {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .swerve-chart-svg {
+      width: 100%;
+      flex: 1 1 0;
+      min-height: 0;
+      display: block;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Native Interactive SVG Architecture Diagram (Theme-Aware) */
+    .parking-arch-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      padding: 6px 8px;
+      opacity: 1;
+      transition: opacity 0.14s ease;
+    }
+
+    .parking-arch-wrap.is-fading {
+      opacity: 0;
+    }
+
+    .parking-arch-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .arch-node {
+      cursor: pointer;
+    }
+
+    .arch-node .node-box {
+      fill: var(--surface);
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+      transition: fill 0.14s ease, stroke 0.14s ease, stroke-width 0.14s ease;
+    }
+
+    .arch-node:hover .node-box,
+    .arch-node.is-active .node-box {
+      fill: var(--accent-soft);
+      stroke: var(--accent);
+      stroke-width: 1.75;
+    }
+
+    .arch-node.arch-node-ci .node-box {
+      stroke: var(--ci-green);
+    }
+
+    .arch-node.arch-node-ci:hover .node-box,
+    .arch-node.arch-node-ci.is-active .node-box {
+      fill: var(--accent-soft);
+      stroke: var(--ci-green);
+      stroke-width: 1.75;
+    }
+
+    .arch-edge {
+      stroke: var(--chart-secondary);
+      stroke-width: 1.35;
+      fill: none;
+      transition: stroke 0.14s ease, stroke-width 0.14s ease, opacity 0.14s ease;
+    }
+
+    .arch-edge.is-dimmed {
+      opacity: 0.35;
+    }
+
+    .arch-edge.is-active {
+      stroke: var(--accent);
+      stroke-width: 2;
+      opacity: 1;
+    }
+
+    .arch-edge.arch-edge-ci.is-active {
+      stroke: var(--ci-green);
+    }
+
+    .gallery-export-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      padding: 3px 8px;
+      background-color: var(--bg);
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .gallery-export-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--surface);
     }
 
     .drawer-block {
@@ -826,6 +1077,12 @@
       font-size: 14px;
       color: var(--ink-secondary);
       line-height: 1.65;
+    }
+
+    .contribution-callout {
+      border-left: 2px solid var(--accent);
+      padding: 10px 14px;
+      background-color: var(--bg);
     }
 
     .drawer-bullets {
@@ -852,9 +1109,36 @@
     }
 
     /* =========================================================
+       SUBTLE BOTTOM-RIGHT TOAST NOTIFICATION
+       ========================================================= */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 80;
+      background-color: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      max-width: calc(100vw - 48px);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
        RESPONSIVE BREAKPOINTS
        ========================================================= */
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .page-shell {
         grid-template-columns: 1fr;
         gap: 0;
@@ -919,6 +1203,11 @@
       .drawer-body {
         padding: 20px;
       }
+
+      .toast {
+        right: 16px;
+        bottom: 16px;
+      }
     }
   </style>
 </head>
@@ -931,25 +1220,38 @@
       <div>
         <header class="identity">
           <h1>Andrei-Bogdan Dragu</h1>
-          <p class="subtitle">Electronics, Telecommunications &amp; IT — UNSTPB (Year 3, English Track)</p>
-          <p class="location">Bucharest, Romania &middot; +40 763 773 770</p>
+          <p class="subtitle">Electronics, Telecommunications &amp; IT (ETTI – UNSTPB, English Track, Year III)</p>
+          <p class="location">Bucharest, Romania</p>
           <p class="bio">
-            Undergraduate engineering student building backend software, computer vision pipelines, relational databases, and autonomous competition robots. Currently President of H-Tech Robotics Association and mentoring FIRST Tech Challenge teams.
+            Third-year ETTI student building Python backend services, computer vision pipelines, relational databases, and autonomous competition robots. President of H-Tech Robotics Association and FTC technical mentor.
           </p>
         </header>
 
         <nav class="side-nav" aria-label="Section navigation">
           <a href="#projects" class="active" data-nav="projects"><span class="nav-idx">01.</span>Projects</a>
           <a href="#leadership" data-nav="leadership"><span class="nav-idx">02.</span>Leadership &amp; FTC</a>
-          <a href="#skills-education" data-nav="skills-education"><span class="nav-idx">03.</span>Skills &amp; Education</a>
+          <a href="#skills-education" data-nav="skills-education"><span class="nav-idx">03.</span>Education &amp; Skills</a>
         </nav>
       </div>
 
       <div class="sidebar-footer">
+        <!-- Reliable Contact Block: mailto + Copy + Gmail web compose + Phone -->
+        <div class="contact-block">
+          <div class="contact-item">
+            <a id="email-mailto" class="contact-primary" href="mailto:bogdandragu04@gmail.com">bogdandragu04@gmail.com</a>
+            <div class="contact-utils">
+              <button id="copy-email-btn" class="util-btn" type="button" aria-label="Copy email address">Copy</button>
+              <a class="util-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=bogdandragu04@gmail.com" target="_blank" rel="noopener noreferrer">Gmail &#8599;</a>
+            </div>
+          </div>
+
+          <div class="contact-phone-row">
+            <a class="contact-primary nowrap" href="tel:+40763773770">+40 763 773 770</a>
+            <button id="copy-phone-btn" class="util-btn" type="button" aria-label="Copy phone number">Copy</button>
+          </div>
+        </div>
+
         <div class="external-links">
-          <a href="mailto:bogdandragu04@gmail.com">
-            <span>Email</span><span class="arrow">&#8599;</span>
-          </a>
           <a href="https://github.com/Bogdy0404" target="_blank" rel="noopener noreferrer">
             <span>GitHub</span><span class="arrow">&#8599;</span>
           </a>
@@ -983,14 +1285,14 @@
         </div>
 
         <div id="project-list" class="project-list">
-          <!-- Populated from the PROJECTS array in the script below -->
+          <!-- Populated from PROJECTS array -->
         </div>
       </section>
 
-      <!-- SECTION 2: LEADERSHIP, MENTORSHIP & COMPETITION TRACK RECORD -->
+      <!-- SECTION 2: LEADERSHIP & FTC TRACK RECORD -->
       <section id="leadership" class="section">
         <div class="section-header">
-          <h2 class="section-title">02 / Leadership, Mentorship &amp; Competition Track Record</h2>
+          <h2 class="section-title">02 / Leadership &amp; FTC Track Record</h2>
         </div>
 
         <div class="chrono-list">
@@ -1004,80 +1306,57 @@
               <h3 class="chrono-role">President &amp; FTC Mentor</h3>
               <p class="chrono-org">H-Tech Robotics Association (Team #19099)</p>
               <p class="chrono-text">
-                Lead association operations, procurement, budgets, and sponsor partnerships while coordinating 12 core team members and ~30 volunteers. Mentor high-school students across mechanical design, software, and competition strategy, and organize STEM outreach workshops for youth and partner NGOs (Red Cross, Save the Children, Casa Bună). Previously served as competition driver, hardware builder, Engineering Portfolio contributor, and jury presenter (2022–2024).
+                Lead association operations, budgets, and procurement while coordinating 12 core members and ~30 volunteers. Organize STEM outreach workshops for youth and partner NGOs (Red Cross, Save the Children, Casa Bună) and mentor high-school students across mechanical design, software, and competition strategy.
               </p>
             </div>
           </article>
 
           <article class="chrono-item">
-            <div class="chrono-date">2026 &mdash; Present</div>
+            <div class="chrono-date">2024 &mdash; Present</div>
             <div>
               <h3 class="chrono-role">Technical Mentor</h3>
-              <p class="chrono-org">Eastern Foxes (FTC Team #19098)</p>
+              <p class="chrono-org">Eastern Foxes (#19098, 2026–Present) &amp; Hansei Junior (#25841, 2024–2025 Rookie Season)</p>
               <p class="chrono-text">
-                Provide technical coaching and project oversight for a 12-member team (~30 volunteers) across robot architecture, fabrication, and competition readiness.
-              </p>
-            </div>
-          </article>
-
-          <article class="chrono-item">
-            <div class="chrono-date">2024 &mdash; 2025</div>
-            <div>
-              <h3 class="chrono-role">Technical Mentor</h3>
-              <p class="chrono-org">Hansei Junior (FTC Team #25841)</p>
-              <p class="chrono-text">
-                Mentored a rookie FTC team from the ground up to win the Think Award and Finalist Alliance – Captain at the FTC Italy Championship.
+                Provide technical coaching across robot architecture, fabrication, and competition readiness. Mentored rookie team Hansei Junior (#25841) to the Think Award and Finalist Alliance – Captain at the FTC Italy Championship.
               </p>
             </div>
           </article>
         </div>
 
-        <h3 class="subsection-title">Competition Awards</h3>
+        <h3 class="subsection-title">FTC Competition Awards</h3>
         <div class="table-wrap">
           <table class="awards-table">
             <thead>
               <tr>
                 <th>Season</th>
-                <th>Competition / Team</th>
-                <th>Role</th>
+                <th>Team &amp; Role</th>
                 <th>Awards</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="col-season">2026</td>
-                <td class="col-event">RobotChallenge 2026 (Beijing)</td>
-                <td class="col-role">Competitor (Nano, Micro, Mini Sumo)</td>
-                <td>Bronze Award (Mini Sumo); 2&times; First Prize, 2&times; Second Prize, 2&times; Third Prize</td>
+                <td class="col-season">2025–2026 (DECODE)</td>
+                <td class="col-event">H-Tech #19099 &middot; President &amp; Mentor</td>
+                <td>Design Award 2nd Place (Romania Championship), Connect Award (Romania South League Tournament)</td>
               </tr>
               <tr>
-                <td class="col-season">2025–2026</td>
-                <td class="col-event">FTC DECODE &mdash; H-Tech #19099</td>
-                <td class="col-role">President &amp; Mentor</td>
-                <td>Design Award 2nd Place (Romania Championship); Connect Award (Romania South League Tournament)</td>
+                <td class="col-season">2024–2025 (INTO THE DEEP)</td>
+                <td class="col-event">Hansei Junior #25841 (Rookie) &middot; Mentor</td>
+                <td>Think Award &amp; Finalist Alliance – Captain (Italy Championship)</td>
               </tr>
               <tr>
-                <td class="col-season">2024–2025</td>
-                <td class="col-event">FTC INTO THE DEEP &mdash; Hansei Junior #25841</td>
-                <td class="col-role">Mentor (Rookie Team)</td>
-                <td>Think Award &amp; Finalist Alliance – Captain (FTC Italy Championship)</td>
+                <td class="col-season">2024–2025 (INTO THE DEEP)</td>
+                <td class="col-event">H-Tech #19099 &middot; Mentor</td>
+                <td>Think Award 2nd Place (European Premier Event), Design Award 2nd Place (Romania Championship), Connect Award (South Romania League Tournament)</td>
               </tr>
               <tr>
-                <td class="col-season">2024–2025</td>
-                <td class="col-event">FTC INTO THE DEEP &mdash; H-Tech #19099</td>
-                <td class="col-role">Mentor</td>
-                <td>Think Award 2nd Place (European Premier Event); Design Award 2nd Place (Romania Championship); Connect Award (South Romania League Tournament)</td>
+                <td class="col-season">2023–2024 (CENTERSTAGE)</td>
+                <td class="col-event">H-Tech #19099 &middot; Member</td>
+                <td>Think Award 2nd Place (Romania National Championship), Motivate Award (RO #1 Bucharest)</td>
               </tr>
               <tr>
-                <td class="col-season">2023–2024</td>
-                <td class="col-event">FTC CENTERSTAGE &mdash; H-Tech #19099</td>
-                <td class="col-role">Member</td>
-                <td>Think Award 2nd Place (Romania National Championship); Motivate Award (RO #1 Bucharest)</td>
-              </tr>
-              <tr>
-                <td class="col-season">2022–2023</td>
-                <td class="col-event">FTC POWERPLAY &mdash; H-Tech #19099</td>
-                <td class="col-role">Member</td>
+                <td class="col-season">2022–2023 (POWERPLAY)</td>
+                <td class="col-event">H-Tech #19099 &middot; Member</td>
                 <td>Think Award 3rd Place (RO Bucharest #2 Qualifying Tournament)</td>
               </tr>
             </tbody>
@@ -1085,61 +1364,61 @@
         </div>
       </section>
 
-      <!-- SECTION 3: TECHNICAL SKILLS, EDUCATION & ADDITIONAL -->
+      <!-- SECTION 3: EDUCATION, TECHNICAL SKILLS & LANGUAGES -->
       <section id="skills-education" class="section">
         <div class="section-header">
-          <h2 class="section-title">03 / Technical Skills, Education &amp; Additional</h2>
+          <h2 class="section-title">03 / Education, Technical Skills &amp; Languages</h2>
         </div>
 
-        <dl class="stack-list">
-          <div class="stack-row">
-            <dt class="stack-key">Software &amp; Data</dt>
-            <dd class="stack-val">Python, C/C++, SQL (MySQL, SQLite), FastAPI, SQLAlchemy, REST APIs, Pytest, Ruff, Git, GitHub Actions CI, Docker, MATLAB &amp; Simulink</dd>
-          </div>
-          <div class="stack-row">
-            <dt class="stack-key">AI &amp; Automation</dt>
-            <dd class="stack-val">YOLO, ONNX Runtime, OpenCV, TensorFlow (Google Colab), Browser Automation</dd>
-          </div>
-          <div class="stack-row">
-            <dt class="stack-key">Embedded &amp; Hardware</dt>
-            <dd class="stack-val">KiCad (Schematic &amp; PCB Layout), Teensy / 8051 Microcontrollers, Verilog (Vivado), LTspice, IR/Sensor Integration, PID Control</dd>
-          </div>
-          <div class="stack-row">
-            <dt class="stack-key">CAD, Fabrication &amp; Networking</dt>
-            <dd class="stack-val">Onshape, Blender, CNC Milling, 3D Printing, Technical Drawings, Networking Basics (IP, AP/Mesh, Troubleshooting), macOS/Linux CLI</dd>
-          </div>
-        </dl>
-
-        <h3 class="subsection-title">Education</h3>
         <div class="chrono-list">
           <article class="chrono-item">
             <div class="chrono-date">2024 &mdash; 2028</div>
             <div>
-              <h3 class="chrono-role">National University of Science and Technology POLITEHNICA Bucharest (UNSTPB)</h3>
-              <p class="chrono-org">B.Sc. in Electronics, Telecommunications &amp; Information Technology (ETTI, English-taught track) &middot; Year 3</p>
+              <h3 class="chrono-role">B.Sc. in Electronics, Telecommunications &amp; Information Technology (English Track)</h3>
+              <p class="chrono-org">National University of Science and Technology POLITEHNICA Bucharest (UNSTPB – ETTI) &middot; Year III</p>
               <p class="chrono-text">
-                Relevant Coursework: OOP, Data Structures &amp; Algorithms (SDA), Databases, Digital Integrated Circuits (CID), Signals &amp; Systems.
+                Coursework: OOP, Data Structures &amp; Algorithms (SDA), Databases, Digital Integrated Circuits (CID), Signals &amp; Systems.
               </p>
             </div>
           </article>
         </div>
 
+        <h3 class="subsection-title">Technical Skills</h3>
+        <dl class="stack-list">
+          <div class="stack-row">
+            <dt class="stack-key">Software &amp; Data</dt>
+            <dd class="stack-val">Python, FastAPI, SQLAlchemy, SQL / MySQL, SQLite, Docker, Git / GitHub, GitHub Actions CI, Pytest, Ruff, OpenCV, YOLO, ONNX Runtime, TensorFlow, MATLAB &amp; Simulink</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">Hardware &amp; Embedded</dt>
+            <dd class="stack-val">C / C++, Teensy, KiCad PCB, Sensors, PID Control, Verilog, LTspice</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">CAD &amp; Fabrication</dt>
+            <dd class="stack-val">Onshape, Blender, CNC Milling, 3D Printing, Technical Drawings</dd>
+          </div>
+          <div class="stack-row">
+            <dt class="stack-key">Systems &amp; Networking</dt>
+            <dd class="stack-val">TCP/IP &amp; Home Mesh/AP Networking basics, macOS / Linux CLI</dd>
+          </div>
+        </dl>
+
         <h3 class="subsection-title">Languages &amp; Interests</h3>
         <dl class="stack-list">
           <div class="stack-row">
             <dt class="stack-key">Languages</dt>
-            <dd class="stack-val">Romanian (Native), English (C1 — English-taught B.Sc.), German (Basic / Conversational basics)</dd>
+            <dd class="stack-val">Romanian (Native), English (C1 – B.Sc. taught in English), German (Basic / Elementary)</dd>
           </div>
           <div class="stack-row">
-            <dt class="stack-key">Courses &amp; Interests</dt>
-            <dd class="stack-val">MATLAB &amp; Simulink coursework, Motorsport Engineering &amp; F1 Aerodynamics, Data Analytics</dd>
+            <dt class="stack-key">Interests</dt>
+            <dd class="stack-val">Motorsport Engineering &amp; F1 Aerodynamics, Data Analytics</dd>
           </div>
         </dl>
       </section>
 
       <!-- MINIMAL FOOTER -->
       <footer class="site-footer">
-        <span>&copy; 2026 Andrei-Bogdan Dragu &middot; Hosted on GitHub Pages</span>
+        <span>&copy; 2026 Andrei-Bogdan Dragu &middot; bogdy0404.github.io</span>
       </footer>
     </main>
   </div>
@@ -1160,8 +1439,17 @@
         <div id="drawer-actions" class="drawer-actions"></div>
       </div>
 
-      <!-- Optional media slot: renders image if present in assets/, falls back cleanly if missing -->
-      <div id="drawer-media-container"></div>
+      <!-- Stable Media Gallery Container (Built once per project open; only stage/caption/buttons update on switch) -->
+      <div id="drawer-gallery" class="drawer-gallery" style="display: none;">
+        <div id="drawerMediaStage" class="media-stage"></div>
+        <div class="gallery-footer">
+          <div class="gallery-meta-left">
+            <span id="drawerMediaCounter" class="gallery-counter"></span>
+            <span id="drawerMediaCaption" class="gallery-caption"></span>
+          </div>
+          <div id="drawerMediaControls" class="gallery-controls" role="tablist" aria-label="Project media switcher"></div>
+        </div>
+      </div>
 
       <div class="drawer-block">
         <h4>Overview</h4>
@@ -1170,17 +1458,12 @@
 
       <div id="drawer-contribution-block" class="drawer-block" style="display: none;">
         <h4>My Contribution</h4>
-        <p id="drawer-contribution"></p>
+        <p id="drawer-contribution" class="contribution-callout"></p>
       </div>
 
       <div class="drawer-block">
-        <h4>Implementation &amp; Architecture</h4>
-        <p id="drawer-implementation"></p>
-      </div>
-
-      <div class="drawer-block">
-        <h4>Key Technical Details / Outcomes</h4>
-        <ul id="drawer-outcomes" class="drawer-bullets"></ul>
+        <h4>Technical Highlights</h4>
+        <ul id="drawer-highlights" class="drawer-bullets"></ul>
       </div>
 
       <div class="drawer-block">
@@ -1190,20 +1473,16 @@
     </div>
   </aside>
 
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <!-- =========================================================
-       JAVASCRIPT: DATA, FILTERING, DRAWER, THEME & SCROLLSPY
+       JAVASCRIPT: DATA, CLIPBOARD, ZERO-RELOAD GALLERY, THEME
        ========================================================= -->
   <script>
-    /**
-     * =========================================================
-     * PROJECTS DATA — EDIT DIRECTLY HERE
-     * =========================================================
-     * To display a screenshot, diagram, or GIF for a project:
-     * 1. Create an `assets/` folder in the root of your GitHub Pages repo.
-     * 2. Drop the matching file (e.g. `assets/anpr-engine.gif`) into it.
-     * If the file is not uploaded yet, the drawer automatically hides the
-     * broken image and shows a discreet mono note.
-     */
+    const EMAIL_ADDRESS = 'bogdandragu04@gmail.com';
+    const PHONE_NUMBER = '+40 763 773 770';
+
     const PROJECTS = [
       {
         id: 'smart-parking-api',
@@ -1213,17 +1492,21 @@
         categoryLabel: 'Software & Data',
         year: '2026',
         github: 'https://github.com/Bogdy0404/smart-parking-api',
-        summary: 'Containerized RESTful backend service managing parking lot access, spot availability, and automated fee calculation.',
-        tags: ['Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Docker', 'Pytest', 'GitHub Actions'],
+        summary: 'Containerized REST API managing vehicle entry/exit logs, spot availability, and automated fee calculation.',
+        tags: ['FastAPI', 'SQLAlchemy', 'SQLite', 'Docker', 'Pytest', 'Ruff', 'GitHub Actions CI'],
         media: [
-          { src: 'assets/smart-parking-swagger.png', type: 'image', caption: 'FastAPI Swagger UI (/docs) endpoint overview' },
-          { src: 'assets/smart-parking-ci.png', type: 'image', caption: 'Automated pytest & Ruff linting workflow in GitHub Actions' }
+          {
+            type: 'parking-arch',
+            src: 'smart-parking-architecture.svg',
+            caption: 'System architecture — request lifecycle, containerized FastAPI/SQLAlchemy stack, and GitHub Actions CI pipeline (hover nodes to inspect).'
+          },
+          { src: 'assets/smart-parking-swagger.png', caption: 'FastAPI Swagger UI (/docs) showing live OpenAPI schema and executed 200 OK JSON response.' },
+          { src: 'assets/smart-parking-ci.png', caption: 'Automated pytest test suite and Ruff linter verification in terminal / GitHub Actions CI.' }
         ],
-        overview: 'RESTful backend service designed to manage parking lot vehicle entry and exit events, live spot availability tracking, and automated tariff calculation.',
-        implementation: 'Built with FastAPI and SQLAlchemy ORM backed by SQLite, packaged with Docker for reproducible local deployment and consistent runtime environments.',
-        outcomes: [
-          'Structured REST endpoints for vehicle check-in/check-out, slot status, and fee calculation.',
-          'Automated pytest unit test suite and Ruff linting enforced via GitHub Actions CI.'
+        overview: 'Containerized RESTful backend service engineered to track parking lot vehicle entry/exit events, live slot availability, and automated fee calculation.',
+        highlights: [
+          'Built a containerized REST API with FastAPI, SQLAlchemy ORM, and SQLite for vehicle logs, spot availability, and automated tariff calculation.',
+          'Enforced code quality and reliability with automated pytest unit test suites, Ruff linting, and GitHub Actions CI.'
         ]
       },
       {
@@ -1234,16 +1517,16 @@
         categoryLabel: 'Software & Data',
         year: '2026',
         github: 'https://github.com/Bogdy0404/anpr-engine',
-        summary: 'Modular Python license plate detection and recognition CLI supporting images, video files, and webcam streams.',
-        tags: ['Python', 'YOLO', 'ONNX Runtime', 'OpenCV', 'Pytest', 'Ruff', 'GitHub Actions'],
+        summary: 'Lightweight CLI pipeline for automated license plate detection and OCR on video files and live webcam feeds.',
+        tags: ['Python', 'YOLO', 'ONNX Runtime', 'OpenCV', 'Pytest', 'Ruff', 'GitHub Actions CI'],
         media: [
-          { src: 'assets/anpr-detection.gif', type: 'image', caption: 'License plate bounding box detection and OCR pipeline output' }
+          { src: 'assets/anpr-detection.png', caption: 'License plate bounding box detection and OCR output' },
+          { src: 'assets/anpr-demo.gif', caption: 'Video stream processing walkthrough' }
         ],
-        overview: 'End-to-end Automatic Number Plate Recognition pipeline supporting static images, recorded video files, and live webcam feeds through a command-line interface.',
-        implementation: 'Combines YOLO inference via ONNX Runtime and OpenCV image processing for plate localization and OCR extraction, organized as a modular Python CLI package.',
-        outcomes: [
-          'Supports multiple input sources (images, video files, webcam streams) from a single CLI entry point.',
-          'Backed by pytest unit tests, strict Ruff linting, and automated GitHub Actions CI checks.'
+        overview: 'Modular Python command-line application for automated license plate localization and optical character recognition across video files and live webcam streams.',
+        highlights: [
+          'Combined YOLO inference through ONNX Runtime with OpenCV preprocessing and OCR extraction in a clean modular CLI architecture.',
+          'Backed by automated pytest suites, strict Ruff linting, and continuous integration checks via GitHub Actions CI.'
         ]
       },
       {
@@ -1254,17 +1537,16 @@
         categoryLabel: 'Software & Data',
         year: '2026',
         github: '',
-        summary: 'Normalized 6-table MySQL (InnoDB) schema with automated sales aggregation triggers and multi-table reporting views.',
-        tags: ['MySQL', 'SQL', 'EER Modeling', 'Triggers', 'Views'],
+        summary: 'Normalized 6-table MySQL 8 (InnoDB) schema with automated revenue triggers and multi-table reporting views.',
+        tags: ['MySQL 8', 'InnoDB', 'EER Modeling', 'Triggers', 'Views'],
         media: [
-          { src: 'assets/movie-marketplace-eer.png', type: 'image', caption: 'Normalized 6-table EER diagram from MySQL Workbench' }
+          { src: 'assets/movie-marketplace-eer.png', caption: 'Normalized MySQL EER diagram showing tables, keys, trigger, and views' }
         ],
-        overview: 'Normalized relational database modeling an online movie marketplace covering buyers, movies, multi-director relationships (M:N), payment transactions, and customer reviews.',
-        implementation: 'Designed and documented via a MySQL Workbench EER diagram across 6 InnoDB tables (buyers, directors, movies, director_movies, payments, reviews) with foreign keys, composite UNIQUE constraints, and CHECK validations.',
-        outcomes: [
-          'Enforced data integrity with composite UNIQUE keys (title + release_year; one review per buyer/movie) and CHECK constraints (rating 1–5).',
-          'Automated director revenue aggregation via an AFTER INSERT trigger (update_director_total_sales) on payments.',
-          'Built reporting views (director_movie_sales_view, movie_catalog_view) for multi-table sales and catalog queries.'
+        overview: 'Normalized relational database modeling an online movie marketplace across buyers, directors, movies, payment transactions, and customer reviews.',
+        highlights: [
+          'Designed a normalized 6-table InnoDB schema (buyers, directors, movies, payments, reviews, and M:N director_movies) documented via an EER diagram.',
+          'Enforced data integrity using composite unique keys, foreign keys, and CHECK (rating BETWEEN 1 AND 5) constraints.',
+          'Automated director revenue aggregation with an AFTER INSERT trigger (update_director_total_sales) and built multi-table reporting views (director_movie_sales_view, movie_catalog_view).'
         ]
       },
       {
@@ -1273,18 +1555,17 @@
         title: 'Automated Resource Booking & Scheduling Tool',
         category: 'software',
         categoryLabel: 'Software & Data',
-        year: '2026',
+        year: '2025–2026',
         github: '',
-        summary: 'Python browser-automation script executing scheduled, time-sensitive resource reservations with automated session handling.',
-        tags: ['Python', 'Browser Automation', 'Scheduling', 'Error Handling'],
+        summary: 'Python browser-automation script built to execute scheduled, time-sensitive resource reservations reliably.',
+        tags: ['Python', 'Browser Automation', 'DOM State Checks'],
         media: [
-          { src: 'assets/scheduler-flow.png', type: 'image', caption: 'Execution flow and error-recovery architecture' }
+          { src: 'assets/booking-flow.png', caption: 'Execution flow: session handling, scheduled trigger, verification, and fallback' }
         ],
-        overview: 'Unattended Python browser-automation utility engineered to execute recurring, time-sensitive resource reservation workflows reliably.',
-        implementation: 'Implements automated authentication and session management, explicit DOM state verification prior to interactions, retry/fallback logic, and structured execution logging.',
-        outcomes: [
-          'Handles scheduled execution windows without manual intervention.',
-          'Produces structured diagnostic logs to track state transitions and recover from transient web errors.'
+        overview: 'Unattended Python browser-automation utility engineered to execute recurring, time-sensitive resource reservation workflows with deterministic error handling.',
+        highlights: [
+          'Implemented automated authentication and session handling paired with explicit DOM state verification prior to actions.',
+          'Added retry/fallback logic and structured execution logging for unattended reliability.'
         ]
       },
       {
@@ -1295,40 +1576,42 @@
         categoryLabel: 'Software & Data',
         year: '2024',
         github: '',
-        summary: 'Custom TensorFlow object detection model trained on a manually labeled ~2,000-image dataset for autonomous robot navigation.',
-        tags: ['Python', 'TensorFlow', 'Google Colab', 'Computer Vision'],
+        summary: 'Custom TensorFlow object detection model trained on a ~2,000-image labeled dataset for autonomous robot routines.',
+        tags: ['TensorFlow', 'Google Colab', 'Python', 'Computer Vision'],
         media: [
-          { src: 'assets/ftc-object-detection.jpg', type: 'image', caption: 'TensorFlow inference results with bounding boxes and confidence scores' }
+          { src: 'assets/ftc-object-detection.png', caption: 'TensorFlow inference bounding boxes and confidence scores on FTC game elements' }
         ],
-        overview: 'Custom computer vision object detection pipeline built to identify FIRST Tech Challenge game elements during autonomous competition routines.',
-        implementation: 'Curated and manually labeled a dataset of approximately 2,000 images covering varied arena lighting conditions and camera angles, then trained and evaluated the TensorFlow model in Google Colab.',
-        outcomes: [
-          'Built a ~2,000-image labeled dataset tailored to competition field conditions.',
-          'Integrated model inference into autonomous robot routines for game-element recognition.'
+        overview: 'Custom machine learning object detection pipeline built to recognize FIRST Tech Challenge arena game elements during autonomous match periods.',
+        highlights: [
+          'Curated and manually labeled a ~2,000-image custom dataset of FTC game elements under varied arena lighting and camera angles.',
+          'Trained and evaluated a TensorFlow object detection model in Google Colab and integrated it into autonomous robot routines.'
         ]
       },
       {
         id: 'ftc-swerve-robot',
         index: '06',
-        title: 'FTC Swerve Robot — Team #19099 H-Tech',
+        title: 'FTC Swerve Robot — H-Tech #19099 (DECODE Season)',
         badge: 'Team Project · Technical Mentor',
         category: 'hardware',
         categoryLabel: 'Robotics & Hardware',
         year: '2025–2026',
         github: '',
-        summary: 'Modular <10.5 kg competition robot (DECODE) featuring a 303×330 mm V2 Swerve chassis, Pinpoint + Limelight AprilTag localization, and P2P autonomous control.',
+        summary: 'Modular <10.5 kg competition robot with a 303×330 mm Swerve V2 chassis, Pinpoint + Limelight AprilTag localization, and P2P autonomous control.',
         tags: ['Onshape CAD', 'CNC Machining', 'Swerve Kinematics', 'PID / P2P', 'Limelight 3A'],
         media: [
-          { src: 'assets/swerve-robot-v3.jpg', type: 'image', caption: 'Robot V3 complete assembly / CAD overview (H-Tech #19099)' },
-          { src: 'assets/swerve-vs-mecanum-graph.png', type: 'image', caption: 'Experimental velocity & acceleration comparison: Swerve vs. Mecanum' },
-          { src: 'assets/swerve-module-cad.png', type: 'image', caption: 'Swerve V2 pod CAD & CNC-machined aluminum structural plate' }
+          {
+            type: 'swerve-chart',
+            src: 'swerve-vs-mecanum-benchmark.svg',
+            caption: 'Interactive experimental velocity benchmark — Swerve vs. Mecanum (hover points to inspect)'
+          },
+          { src: 'assets/swerve-robot-v3.jpg', caption: 'Assembled V3 competition robot — H-Tech #19099' },
+          { src: 'assets/swerve-module-cad.png', caption: 'Swerve V2 module CAD and CNC aluminum side plate' }
         ],
-        overview: 'Modular FIRST Tech Challenge competition robot (<10.5 kg, 303×330 mm V2 Swerve chassis) developed by Team #19099 H-Tech for the 2025–2026 DECODE season, experimentally benchmarked against Mecanum (~1.6 m/s vs. ~1.0 m/s).',
-        contribution: 'Optimized 3D mechanical parts in Onshape CAD, CNC-machined structural aluminum plates and components, mechanically refined the swerve modules (tolerances, axial constraints, friction reduction), and helped coordinate the software/control architecture as part of a collective team effort.',
-        implementation: 'Refined the drivetrain gear ratio from theoretical 5.67:1 to experimental 6.92:1. Control architecture combines swerve kinematics with LowPass filters and SlewRate limiters, goBilda Pinpoint odometry corrected via Limelight 3A AprilTags, P2P (PID to Point) autonomous navigation, and turret/launcher control (PID + kS / kV).',
-        outcomes: [
-          'Experimentally validated ~1.6 m/s top speed and superior acceleration over Mecanum (~1.0 m/s).',
-          'Awarded Design Award 2nd Place (Romania Championship) and Connect Award (Romania South League Tournament).'
+        overview: 'Modular FIRST Tech Challenge competition robot developed by Team #19099 H-Tech for the 2025–2026 DECODE season, built around a custom V2 Swerve drivetrain and closed-loop sensor fusion.',
+        contribution: 'Collective team effort. As Technical Mentor, I optimized 3D CAD components, CNC-machined structural aluminum parts, mechanically tuned the swerve drivetrain, and assisted with software architecture and code coordination.',
+        highlights: [
+          'Modular Swerve V2 chassis (303×330 mm, robot mass <10.5 kg) experimentally benchmarked against Mecanum (~1.6 m/s vs ~1.0 m/s) with empirical gear ratio tuning (5.67:1 theoretical → 6.92:1 tested).',
+          'Localization and control stack combining goBilda Pinpoint odometry, Limelight 3A AprilTag resets, P2P autonomous controller, LowPass/SlewRate motion filtering, trigonometric PID+kS turret, and PID+kV shooter.'
         ]
       },
       {
@@ -1340,16 +1623,15 @@
         year: '2026',
         github: '',
         summary: 'Autonomous Nano, Micro, and Mini Sumo combat robots awarded Bronze (Mini Sumo) and 6 category prizes in Beijing.',
-        tags: ['Embedded C/C++', 'Sensors', 'Robotics', 'RobotChallenge 2026'],
+        tags: ['C/C++', 'Embedded Systems', 'Sensors', 'Mechanical Design'],
         media: [
-          { src: 'assets/robotchallenge-beijing.jpg', type: 'image', caption: 'RobotChallenge 2026 Beijing competition' },
-          { src: 'assets/mini-sumo-closeup.jpg', type: 'image', caption: 'Mini Sumo chassis, blade, and sensor array detail' }
+          { src: 'assets/robotchallenge-beijing.jpg', caption: 'Competition setup and results at RobotChallenge 2026, Beijing' },
+          { src: 'assets/mini-sumo-closeup.jpg', caption: 'Mini Sumo chassis, blade geometry, and sensor array close-up' }
         ],
-        overview: 'Autonomous combat robots engineered, assembled, and programmed to compete across Nano, Micro, and Mini Sumo divisions at RobotChallenge 2026 in Beijing, China.',
-        implementation: 'Combined compact mechanical chassis design, optical and distance sensor integration, and embedded C/C++ control logic tailored to strict weight and size constraints.',
-        outcomes: [
-          'Awarded Bronze Award in the Mini Sumo category at RobotChallenge 2026 (Beijing).',
-          'Earned 6 additional category prizes: 2× First Prize, 2× Second Prize, and 2× Third Prize across Nano, Micro, and Mini Sumo.'
+        overview: 'Autonomous combat robots designed, fabricated, and programmed to compete across Nano, Micro, and Mini Sumo divisions at RobotChallenge 2026 in Beijing.',
+        highlights: [
+          'Engineered compact mechanical structures, sensor arrays, and embedded C/C++ search-and-attack firmware under strict competition weight and size limits.',
+          'Awarded Bronze Award (Mini Sumo) plus 6 category prizes (2× 1st, 2× 2nd, 2× 3rd) at RobotChallenge 2026 in Beijing.'
         ]
       },
       {
@@ -1360,17 +1642,16 @@
         categoryLabel: 'Robotics & Hardware',
         year: '2026',
         github: '',
-        summary: 'Custom KiCad PCB, 16-sensor IR array, Teensy microcontroller, and EDF downforce system with PID line-tracking firmware.',
-        tags: ['KiCad', 'PCB Design', 'Teensy', 'C/C++', 'PID Control', 'EDF'],
+        summary: 'Custom KiCad PCB integrating a 16-sensor IR array, Teensy microcontroller, and EDF suction downforce with PID firmware.',
+        tags: ['KiCad PCB', 'Teensy', 'C/C++', 'PID Control', 'EDF Suction'],
         media: [
-          { src: 'assets/line-follower-robot.jpg', type: 'image', caption: 'Assembled Line Follower prototype with EDF suction unit' },
-          { src: 'assets/line-follower-pcb.png', type: 'image', caption: 'Custom KiCad PCB layout integrating 16-sensor IR array & Teensy' }
+          { src: 'assets/line-follower-robot.jpg', caption: 'Assembled high-speed line follower prototype' },
+          { src: 'assets/line-follower-pcb.png', caption: 'Custom KiCad PCB layout and 3D render — 16-sensor IR array & Teensy' }
         ],
-        overview: 'High-speed autonomous line follower robot engineered around a custom PCB and active aerodynamic downforce for cornering stability.',
-        implementation: 'Designed a custom multi-layer PCB in KiCad integrating a 16-channel infrared sensor array, Teensy microcontroller, motor drivers, and an EDF suction downforce unit.',
-        outcomes: [
-          'Implemented sensor calibration and PID control firmware in C/C++ tuned for stable high-speed track following.',
-          'Integrated power distribution, sensing, and motor control onto a single custom KiCad board.'
+        overview: 'High-speed autonomous line follower robot built around a custom-designed KiCad PCB and active aerodynamic downforce for cornering grip.',
+        highlights: [
+          'Designed a custom KiCad PCB integrating a 16-sensor IR array, Teensy microcontroller, motor drivers, and an EDF suction downforce system.',
+          'Implemented C/C++ closed-loop PID tracking firmware and automated sensor calibration routines.'
         ]
       },
       {
@@ -1381,61 +1662,129 @@
         categoryLabel: 'Robotics & Hardware',
         year: '2025',
         github: '',
-        summary: 'Mechanical steering wheel assembly combining CNC-machined 4 mm 5754 aluminum structure (Onshape) and 3D-printed ergonomic grips (Blender).',
-        tags: ['Onshape', 'Blender', 'CNC Milling', '3D Printing', '5754 Aluminum'],
+        summary: 'Complete mechanical steering wheel for a Moza R3 wheelbase combining CNC-machined 5754 aluminum and 3D-printed ergonomic grips.',
+        tags: ['Onshape', 'Blender', 'CNC Milling (5754 Al)', '3D Printing'],
         media: [
-          { src: 'assets/sim-racing-wheel.jpg', type: 'image', caption: 'Finished steering wheel mounted on Moza R3 wheelbase' },
-          { src: 'assets/sim-racing-cad.png', type: 'image', caption: 'Onshape aluminum plate and Blender ergonomic grip models' }
+          { src: 'assets/sim-racing-wheel.jpg', caption: 'Completed wheel mounted on Moza R3 wheelbase' },
+          { src: 'assets/sim-racing-cad.png', caption: 'Onshape aluminum plate and Blender ergonomic grip CAD' }
         ],
-        overview: 'Custom Formula-style mechanical steering wheel mod engineered for direct assembly onto a Moza R3 wheelbase.',
-        implementation: 'Modeled the structural faceplate parametrically in Onshape and machined it from 4 mm 5754 aluminum on a Shapeoko 5 Pro CNC router, paired with sculpted ergonomic grips modeled in Blender and 3D-printed.',
-        outcomes: [
-          'End-to-end CAD-to-fabrication workflow combining subtractive aluminum CNC milling and additive manufacturing.',
-          'Rigid mechanical fit designed to handle direct-drive wheelbase torque.'
+        overview: 'Custom Formula-style mechanical steering wheel assembly engineered for direct fitment onto a Moza R3 direct-drive wheelbase.',
+        highlights: [
+          'Designed a structural 4 mm 5754 aluminum faceplate in Onshape and CNC-machined it for torsional rigidity.',
+          'Sculpted ergonomic grips in Blender and 3D-printed them for a complete end-to-end CAD-to-fabrication build.'
         ]
       },
       {
-        id: 'cad-cnc-electronics-builds',
+        id: 'cad-electronics-maker-builds',
         index: '10',
-        title: 'CAD & Electronics Mini-Builds',
+        title: 'CAD, Electronics & Maker Builds',
         category: 'hardware',
         categoryLabel: 'Robotics & Hardware',
         year: '2025–2026',
         github: '',
-        summary: 'Collection of focused engineering builds: F1 front wing aerodynamic CAD study, CNC pen plotter attachment, and linear voltage regulator.',
-        tags: ['CAD', 'CNC', 'Analog Electronics', 'LTspice', 'F1 Aerodynamics'],
+        summary: 'Formula 1 front wing CAD study, custom 2D pencil plotter adapter for a Shapeoko CNC router, and linear positive voltage regulator.',
+        tags: ['Onshape', 'CNC', 'Analog Electronics', 'Simulation'],
         media: [
-          { src: 'assets/f1-front-wing.png', type: 'image', caption: 'F1 Front Wing 3D CAD aerodynamic concept' },
-          { src: 'assets/cnc-plotter.jpg', type: 'image', caption: 'Custom CNC pen-plotter attachment test run' }
+          { src: 'assets/f1-front-wing.png', caption: 'Formula 1 front wing multi-element CAD study' },
+          { src: 'assets/cnc-plotter-adapter.jpg', caption: 'Custom pencil plotter adapter mounted on CNC spindle' },
+          { src: 'assets/voltage-regulator.png', caption: 'Linear positive voltage regulator schematic and load simulation' }
         ],
-        overview: 'Three focused technical studies spanning aerodynamic CAD modeling, custom CNC tooling, and academic analog electronics.',
-        implementation: 'Completed independently across parametric 3D CAD, desktop CNC fabrication, and circuit simulation in LTspice.',
-        outcomes: [
-          'F1 Front Wing CAD Study: Parametric multi-element front wing modeling inspired by Formula 1 aerodynamics coursework.',
-          'CNC Pen Plotter Attachment: Custom mechanical toolhead enabling 2D vector drawing on a CNC router.',
-          'Linear Positive Voltage Regulator: Academic analog electronics project covering circuit topology, component sizing, LTspice simulation, load regulation, and thermal analysis.'
+        overview: 'Focused engineering mini-builds spanning aerodynamic CAD modeling, custom desktop CNC tooling, and academic analog circuit design.',
+        highlights: [
+          'Formula 1 Front Wing CAD Study: multi-element aerodynamic design study modeled in Onshape.',
+          'CNC Pencil Plotter Adapter: custom 2D plotting attachment designed for a Shapeoko CNC router.',
+          'Linear Positive Voltage Regulator: academic electronics project covering component sizing, simulation, load regulation, and thermal validation.'
         ]
       }
     ];
 
-    // DOM Elements
+    /* =========================================================
+       TOAST & ROBUST CLIPBOARD COPY (IFRAME-SAFE)
+       ========================================================= */
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('visible');
+      }, 2400);
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          return fallbackCopyText(text);
+        }
+      }
+      return fallbackCopyText(text);
+    }
+
+    function flashButtonCopied(btn) {
+      const original = btn.dataset.originalLabel || btn.textContent;
+      btn.dataset.originalLabel = original;
+      btn.textContent = 'Copied \u2713';
+      btn.classList.add('copied');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyPhoneBtn = document.getElementById('copy-phone-btn');
+    const emailMailtoLink = document.getElementById('email-mailto');
+
+    copyEmailBtn.addEventListener('click', async () => {
+      await copyToClipboard(EMAIL_ADDRESS);
+      flashButtonCopied(copyEmailBtn);
+      showToast(`Email copied: ${EMAIL_ADDRESS}`);
+    });
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      await copyToClipboard(PHONE_NUMBER);
+      flashButtonCopied(copyPhoneBtn);
+      showToast(`Phone copied: ${PHONE_NUMBER}`);
+    });
+
+    // Non-blocking clipboard backup on mailto click (ensures reliable UX in iframes)
+    emailMailtoLink.addEventListener('click', () => {
+      copyToClipboard(EMAIL_ADDRESS);
+      showToast('Opening mail client — email also copied to clipboard');
+    });
+
+    /* =========================================================
+       PROJECT LIST RENDERING & FILTERING
+       ========================================================= */
     const projectListEl = document.getElementById('project-list');
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const drawer = document.getElementById('project-drawer');
-    const backdrop = document.getElementById('drawer-backdrop');
-    const drawerClose = document.getElementById('drawer-close');
-    const drawerKicker = document.getElementById('drawer-kicker');
-    const drawerTitle = document.getElementById('drawer-title');
-    const drawerActions = document.getElementById('drawer-actions');
-    const drawerMediaContainer = document.getElementById('drawer-media-container');
-    const drawerOverview = document.getElementById('drawer-overview');
-    const drawerContributionBlock = document.getElementById('drawer-contribution-block');
-    const drawerContribution = document.getElementById('drawer-contribution');
-    const drawerImplementation = document.getElementById('drawer-implementation');
-    const drawerOutcomes = document.getElementById('drawer-outcomes');
-    const drawerTags = document.getElementById('drawer-tags');
 
-    // Render Editorial Project Index
     function renderProjects(filter = 'all') {
       const items = filter === 'all'
         ? PROJECTS
@@ -1484,54 +1833,627 @@
       });
     }
 
-    // Render Multi-Media Gallery inside Drawer with graceful fallback
-    function renderGallery(project, activeIndex = 0) {
-      if (!project.media || project.media.length === 0) {
-        drawerMediaContainer.innerHTML = '';
-        drawerMediaContainer.style.display = 'none';
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    /* =========================================================
+       SLIDE-OVER DRAWER & ZERO-RELOAD MEDIA SWITCHER
+       ========================================================= */
+    const drawer = document.getElementById('project-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawerClose = document.getElementById('drawer-close');
+    const drawerKicker = document.getElementById('drawer-kicker');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerActions = document.getElementById('drawer-actions');
+    const drawerGallery = document.getElementById('drawer-gallery');
+    const drawerMediaStage = document.getElementById('drawerMediaStage');
+    const drawerMediaCounter = document.getElementById('drawerMediaCounter');
+    const drawerMediaCaption = document.getElementById('drawerMediaCaption');
+    const drawerMediaControls = document.getElementById('drawerMediaControls');
+    const drawerOverview = document.getElementById('drawer-overview');
+    const drawerContributionBlock = document.getElementById('drawer-contribution-block');
+    const drawerContribution = document.getElementById('drawer-contribution');
+    const drawerHighlights = document.getElementById('drawer-highlights');
+    const drawerTags = document.getElementById('drawer-tags');
+
+    let activeProject = null;
+    let activeMediaIndex = 0;
+
+    function isVideoAsset(src) {
+      return /\.(mp4|webm)$/i.test(src);
+    }
+
+    function padTwo(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function buildBlueprintPlaceholder(item, index, total) {
+      const box = document.createElement('div');
+      box.className = 'gallery-placeholder is-fading';
+      box.innerHTML = `
+        <span class="gallery-placeholder-tag">Media Asset &middot; ${padTwo(index + 1)} / ${padTwo(total)}</span>
+        <span class="gallery-placeholder-path">${item.src}</span>
+        <span class="gallery-placeholder-note">${item.caption}</span>
+      `;
+      return box;
+    }
+
+    /* =========================================================
+       NATIVE INTERACTIVE SVG CHART: SWERVE VS. MECANUM
+       Exact experimental points + corrected exponential fits:
+         Swerve:  v(t) = 1.60 * (1 - exp(-t / 0.60))   (R² = 0.9997)
+         Mecanum: v(t) = 1.11 * (1 - exp(-t / 1.316))  (R² = 0.9998)
+       ========================================================= */
+    const SWERVE_BENCHMARK = {
+      t:       [0.00, 0.25, 0.50, 0.75, 1.00, 1.50, 2.00, 2.50, 3.00],
+      swerve:  [0.00, 0.55, 0.90, 1.15, 1.30, 1.45, 1.54, 1.58, 1.60],
+      mecanum: [0.00, 0.20, 0.35, 0.48, 0.60, 0.75, 0.87, 0.94, 1.00],
+      fitSwerve:  { vMax: 1.60, tau: 0.60 },
+      fitMecanum: { vMax: 1.11, tau: 1.316 }
+    };
+
+    function expFit(t, { vMax, tau }) {
+      return vMax * (1 - Math.exp(-t / tau));
+    }
+
+    function buildSwerveChart() {
+      const W = 540;
+      const H = 290;
+      const pad = { top: 28, right: 20, bottom: 38, left: 48 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const xMin = 0, xMax = 3.0;
+      const yMin = 0, yMax = 1.72;
+
+      const sx = (t) => pad.left + ((t - xMin) / (xMax - xMin)) * plotW;
+      const sy = (v) => pad.top + plotH - ((v - yMin) / (yMax - yMin)) * plotH;
+
+      // Sample 60 smooth points for fitted curves and shaded delta polygon
+      const steps = 60;
+      const swervePts = [];
+      const mecanumPts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = xMin + (i / steps) * (xMax - xMin);
+        swervePts.push([sx(t), sy(expFit(t, SWERVE_BENCHMARK.fitSwerve))]);
+        mecanumPts.push([sx(t), sy(expFit(t, SWERVE_BENCHMARK.fitMecanum))]);
+      }
+
+      const toPath = (pts) => pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ');
+      const swervePath = toPath(swervePts);
+      const mecanumPath = toPath(mecanumPts);
+      const areaPath = `${swervePath} ${[...mecanumPts].reverse().map((p) => `L${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ')} Z`;
+
+      // Grid lines & ticks
+      const xTicks = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0];
+      const yTicks = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6];
+
+      const gridX = xTicks.map((t) => {
+        const x = sx(t).toFixed(2);
+        return `
+          <line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="var(--border)" stroke-width="1" />
+          <text x="${x}" y="${pad.top + plotH + 15}" text-anchor="middle" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">${t.toFixed(1)}</text>
+        `;
+      }).join('');
+
+      const gridY = yTicks.map((v) => {
+        const y = sy(v).toFixed(2);
+        return `
+          <line x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}" stroke="var(--border)" stroke-width="1" />
+          <text x="${pad.left - 8}" y="${(Number(y) + 3).toFixed(2)}" text-anchor="end" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="9.5">${v.toFixed(1)}</text>
+        `;
+      }).join('');
+
+      const swerveDots = SWERVE_BENCHMARK.t.map((t, i) => `
+        <circle class="pt-swerve" data-idx="${i}" cx="${sx(t).toFixed(2)}" cy="${sy(SWERVE_BENCHMARK.swerve[i]).toFixed(2)}" r="3.4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2" />
+      `).join('');
+
+      const mecanumDots = SWERVE_BENCHMARK.t.map((t, i) => `
+        <circle class="pt-mecanum" data-idx="${i}" cx="${sx(t).toFixed(2)}" cy="${sy(SWERVE_BENCHMARK.mecanum[i]).toFixed(2)}" r="3.4" fill="var(--surface)" stroke="var(--chart-secondary)" stroke-width="1.8" />
+      `).join('');
+
+      const wrap = document.createElement('div');
+      wrap.className = 'swerve-chart-wrap is-fading';
+
+      const defaultReadoutHtml = `Peak (t=3.00s): <strong>1.60</strong> vs <strong>1.00 m/s</strong> <span class="delta-accent">(+0.60 m/s · +60%)</span> &nbsp;|&nbsp; &tau;<sub>swerve</sub>=0.60s vs &tau;<sub>mecanum</sub>=1.32s`;
+
+      wrap.innerHTML = `
+        <div class="swerve-chart-topbar">
+          <span class="swerve-chart-readout" data-chart-readout>${defaultReadoutHtml}</span>
+        </div>
+        <svg class="swerve-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Experimental Velocity and Acceleration: Swerve vs. Mecanum">
+          <rect x="0" y="0" width="${W}" height="${H}" fill="var(--surface)" />
+          <text x="${pad.left}" y="15" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600">Experimental Velocity &amp; Acceleration: Swerve vs. Mecanum</text>
+
+          <!-- Legend -->
+          <g transform="translate(${W - 186}, 7)">
+            <line x1="0" y1="4" x2="14" y2="4" stroke="var(--accent)" stroke-width="2.2" />
+            <circle cx="7" cy="4" r="2.6" fill="var(--accent)" />
+            <text x="19" y="7.5" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">Swerve</text>
+
+            <line x1="74" y1="4" x2="88" y2="4" stroke="var(--chart-secondary)" stroke-width="2" stroke-dasharray="3.5 2.5" />
+            <circle cx="81" cy="4" r="2.6" fill="var(--surface)" stroke="var(--chart-secondary)" stroke-width="1.5" />
+            <text x="93" y="7.5" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">Mecanum</text>
+          </g>
+
+          <!-- Grid & Axes -->
+          ${gridX}
+          ${gridY}
+          <rect x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="none" stroke="var(--border-strong)" stroke-width="1" />
+
+          <!-- Axis Labels -->
+          <text x="${pad.left + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="10">Time (s)</text>
+          <text x="14" y="${pad.top + plotH / 2}" text-anchor="middle" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="10" transform="rotate(-90 14 ${pad.top + plotH / 2})">Velocity (m/s)</text>
+
+          <!-- Shaded Delta Gain Area -->
+          <path d="${areaPath}" fill="var(--accent)" fill-opacity="0.07" />
+
+          <!-- Fitted Exponential Curves -->
+          <path d="${mecanumPath}" fill="none" stroke="var(--chart-secondary)" stroke-width="2" stroke-dasharray="5 3.5" />
+          <path d="${swervePath}" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+
+          <!-- Interactive Hover Hairline Guide -->
+          <line data-hover-line x1="0" y1="${pad.top}" x2="0" y2="${pad.top + plotH}" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0" />
+
+          <!-- Experimental Measured Points -->
+          ${mecanumDots}
+          ${swerveDots}
+
+          <!-- Transparent Hit Area for Smooth Snapping -->
+          <rect data-hit-area x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor: crosshair;" />
+        </svg>
+      `;
+
+      const svgEl = wrap.querySelector('svg');
+      const readoutEl = wrap.querySelector('[data-chart-readout]');
+      const hoverLine = wrap.querySelector('[data-hover-line]');
+      const hitArea = wrap.querySelector('[data-hit-area]');
+      const sDots = wrap.querySelectorAll('.pt-swerve');
+      const mDots = wrap.querySelectorAll('.pt-mecanum');
+
+      function highlightIndex(idx) {
+        if (idx === null) {
+          hoverLine.setAttribute('opacity', '0');
+          sDots.forEach((c) => c.setAttribute('r', '3.4'));
+          mDots.forEach((c) => c.setAttribute('r', '3.4'));
+          readoutEl.innerHTML = defaultReadoutHtml;
+          return;
+        }
+        const tVal = SWERVE_BENCHMARK.t[idx];
+        const sVal = SWERVE_BENCHMARK.swerve[idx];
+        const mVal = SWERVE_BENCHMARK.mecanum[idx];
+        const diff = sVal - mVal;
+        const pct = mVal > 0 ? `+${Math.round((diff / mVal) * 100)}%` : '—';
+        const xPos = sx(tVal).toFixed(2);
+
+        hoverLine.setAttribute('x1', xPos);
+        hoverLine.setAttribute('x2', xPos);
+        hoverLine.setAttribute('opacity', '0.85');
+
+        sDots.forEach((c, i) => c.setAttribute('r', i === idx ? '5.2' : '3.4'));
+        mDots.forEach((c, i) => c.setAttribute('r', i === idx ? '5.2' : '3.4'));
+
+        readoutEl.innerHTML = `t=<strong>${tVal.toFixed(2)}s</strong> &middot; Swerve <strong>${sVal.toFixed(2)} m/s</strong> &middot; Mecanum <strong>${mVal.toFixed(2)} m/s</strong> &middot; <span class="delta-accent">&Delta; +${diff.toFixed(2)} m/s (${pct})</span>`;
+      }
+
+      function handlePointer(clientX) {
+        const rect = svgEl.getBoundingClientRect();
+        const svgX = ((clientX - rect.left) / rect.width) * W;
+        const tApprox = xMin + ((svgX - pad.left) / plotW) * (xMax - xMin);
+        let nearest = 0;
+        let minDist = Infinity;
+        SWERVE_BENCHMARK.t.forEach((tVal, i) => {
+          const d = Math.abs(tVal - tApprox);
+          if (d < minDist) {
+            minDist = d;
+            nearest = i;
+          }
+        });
+        highlightIndex(nearest);
+      }
+
+      hitArea.addEventListener('mousemove', (e) => handlePointer(e.clientX));
+      hitArea.addEventListener('mouseleave', () => highlightIndex(null));
+      hitArea.addEventListener('touchstart', (e) => {
+        if (e.touches[0]) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+      hitArea.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+
+      return wrap;
+    }
+
+    /* =========================================================
+       NATIVE INTERACTIVE SVG ARCHITECTURE DIAGRAM: SMART PARKING API
+       ========================================================= */
+    const PARKING_ARCH_NODES = {
+      client: {
+        role: 'HTTP Clients / Swagger UI: Sends JSON REST requests and explores auto-generated OpenAPI docs at /docs.',
+        edges: ['e-client-api']
+      },
+      anpr: {
+        role: 'ANPR Engine (Optional): Feeds detected license plate strings from YOLO/ONNX video streams into entry/exit endpoints.',
+        edges: ['e-anpr-api']
+      },
+      api: {
+        role: 'FastAPI Router & Pydantic: Exposes typed REST endpoints, validates payloads/schemas, and returns HTTP status codes.',
+        edges: ['e-client-api', 'e-anpr-api', 'e-api-service', 'e-ci-docker']
+      },
+      service: {
+        role: 'Parking Logic & Billing: Computes spot availability, active session duration, and automated fee calculation.',
+        edges: ['e-api-service', 'e-service-orm']
+      },
+      orm: {
+        role: 'SQLAlchemy ORM: Maps Python domain models to relational tables and manages transactional database sessions.',
+        edges: ['e-service-orm', 'e-orm-db']
+      },
+      db: {
+        role: 'SQLite Database: Persists parking spots, active vehicle sessions, entry/exit timestamps, and billing logs.',
+        edges: ['e-orm-db']
+      },
+      ci: {
+        role: 'GitHub Actions CI: Runs pytest unit/API test suites and Ruff linting automatically on every push and pull request.',
+        edges: ['e-ci-docker']
+      }
+    };
+
+    function buildParkingArchDiagram() {
+      const wrap = document.createElement('div');
+      wrap.className = 'parking-arch-wrap is-fading';
+      const defaultReadout = 'Hover or click any module to inspect its role in the request lifecycle.';
+
+      wrap.innerHTML = `
+        <svg class="parking-arch-svg" viewBox="0 0 720 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Smart Parking API System Architecture Diagram">
+          <defs>
+            <marker id="arch-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--chart-secondary)" />
+            </marker>
+            <marker id="arch-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+            </marker>
+            <marker id="arch-arrow-ci" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ci-green)" />
+            </marker>
+          </defs>
+
+          <!-- Background -->
+          <rect x="0" y="0" width="720" height="450" fill="var(--surface)" />
+
+          <!-- Header Strip -->
+          <text x="20" y="26" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="500">SMART PARKING API — SYSTEM ARCHITECTURE</text>
+          <text x="700" y="26" text-anchor="end" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="10.5">FastAPI · SQLAlchemy · SQLite · Docker</text>
+          <line x1="20" y1="36" x2="700" y2="36" stroke="var(--border)" stroke-width="1" />
+
+          <!-- Left Column Label -->
+          <text x="24" y="58" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="0.05em">INPUT / CLIENT LAYER</text>
+
+          <!-- Docker Container Dashed Boundary -->
+          <rect x="236" y="48" width="464" height="248" rx="3" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 3.5" />
+          <text x="248" y="64" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.04em">DOCKER CONTAINER (Python 3.x + Uvicorn)</text>
+
+          <!-- CI Pipeline Dashed Boundary -->
+          <rect x="20" y="324" width="680" height="74" rx="3" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="5 3.5" />
+          <text x="32" y="340" fill="var(--ci-green)" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="0.04em">AUTOMATED QUALITY &amp; CI (GitHub Actions)</text>
+
+          <!-- Orthogonal Connectors -->
+          <!-- Client -> FastAPI -->
+          <path id="e-client-api" class="arch-edge" d="M 196 112 L 260 112" marker-end="url(#arch-arrow)" />
+          <!-- ANPR (optional dashed) -> FastAPI -->
+          <path id="e-anpr-api" class="arch-edge" d="M 196 218 L 220 218 L 220 132 L 260 132" stroke-dasharray="4 3" marker-end="url(#arch-arrow)" />
+          <!-- FastAPI <-> Service -->
+          <path id="e-api-service" class="arch-edge" d="M 456 118 L 492 118" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)" />
+          <!-- Service <-> ORM -->
+          <path id="e-service-orm" class="arch-edge" d="M 588 154 L 588 194" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)" />
+          <!-- ORM <-> SQLite -->
+          <path id="e-orm-db" class="arch-edge" d="M 492 232 L 456 232" marker-start="url(#arch-arrow)" marker-end="url(#arch-arrow)" />
+          <!-- CI -> Docker Container -->
+          <path id="e-ci-docker" class="arch-edge arch-edge-ci" d="M 360 348 L 360 298" stroke-dasharray="4 3" marker-end="url(#arch-arrow-ci)" />
+          <text x="368" y="315" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="9">validates on push</text>
+
+          <!-- Node 1: HTTP Clients / Swagger UI -->
+          <g class="arch-node" data-node="client" tabindex="0">
+            <rect class="node-box" x="24" y="80" width="172" height="68" rx="3" />
+            <text x="36" y="106" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">HTTP Clients / Swagger</text>
+            <text x="36" y="125" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">REST JSON · /docs OpenAPI</text>
+          </g>
+
+          <!-- Node 2: ANPR Engine (Optional Feed) -->
+          <g class="arch-node" data-node="anpr" tabindex="0">
+            <rect class="node-box" x="24" y="184" width="172" height="68" rx="3" stroke-dasharray="4 3" />
+            <text x="36" y="210" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">ANPR Engine (Optional)</text>
+            <text x="36" y="229" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">YOLO + ONNX plate events</text>
+          </g>
+
+          <!-- Node 3: FastAPI Router & Pydantic -->
+          <g class="arch-node" data-node="api" tabindex="0">
+            <rect class="node-box" x="262" y="82" width="192" height="72" rx="3" />
+            <text x="274" y="108" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">FastAPI Router &amp; Pydantic</text>
+            <text x="274" y="128" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">Entry/Exit · Spots · Validation</text>
+          </g>
+
+          <!-- Node 4: Parking Logic & Billing -->
+          <g class="arch-node" data-node="service" tabindex="0">
+            <rect class="node-box" x="494" y="82" width="190" height="72" rx="3" />
+            <text x="506" y="108" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">Parking Logic &amp; Billing</text>
+            <text x="506" y="128" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">Availability · Duration · Fee</text>
+          </g>
+
+          <!-- Node 5: SQLAlchemy ORM -->
+          <g class="arch-node" data-node="orm" tabindex="0">
+            <rect class="node-box" x="494" y="196" width="190" height="72" rx="3" />
+            <text x="506" y="222" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">SQLAlchemy ORM</text>
+            <text x="506" y="242" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">Models · Sessions · Queries</text>
+          </g>
+
+          <!-- Node 6: SQLite Database (Cylinder Shape) -->
+          <g class="arch-node" data-node="db" tabindex="0">
+            <path class="node-box" d="M 262 206 C 262 197, 454 197, 454 206 L 454 258 C 454 267, 262 267, 262 258 Z" />
+            <ellipse class="node-box" cx="358" cy="206" rx="96" ry="9" />
+            <text x="358" y="233" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif" font-size="12" font-weight="600">SQLite Database</text>
+            <text x="358" y="250" text-anchor="middle" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="9.5">Vehicles · Spots · Logs</text>
+          </g>
+
+          <!-- Node 7: Automated Quality & CI -->
+          <g class="arch-node arch-node-ci" data-node="ci" tabindex="0">
+            <rect class="node-box" x="32" y="348" width="656" height="38" rx="3" />
+            <text x="360" y="371" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">pytest Unit &amp; API Tests  ·  Ruff Linter  ·  Push/PR Workflow</text>
+          </g>
+
+          <!-- Bottom Monospace Status Readout Bar -->
+          <rect x="20" y="408" width="680" height="28" rx="2" fill="var(--tag-bg)" stroke="var(--border)" stroke-width="1" />
+          <text data-arch-readout x="32" y="426" fill="var(--ink-secondary)" font-family="IBM Plex Mono, monospace" font-size="10">${defaultReadout}</text>
+        </svg>
+      `;
+
+      const nodes = wrap.querySelectorAll('.arch-node');
+      const edges = wrap.querySelectorAll('.arch-edge');
+      const readoutEl = wrap.querySelector('[data-arch-readout]');
+      let pinnedNode = null;
+
+      function setHighlight(nodeId) {
+        nodes.forEach((n) => n.classList.toggle('is-active', n.dataset.node === nodeId));
+        if (!nodeId || !PARKING_ARCH_NODES[nodeId]) {
+          edges.forEach((e) => {
+            e.classList.remove('is-active', 'is-dimmed');
+            const isCi = e.classList.contains('arch-edge-ci');
+            e.setAttribute('marker-end', isCi ? 'url(#arch-arrow-ci)' : 'url(#arch-arrow)');
+            if (e.hasAttribute('marker-start')) e.setAttribute('marker-start', 'url(#arch-arrow)');
+          });
+          readoutEl.textContent = defaultReadout;
+          return;
+        }
+
+        const spec = PARKING_ARCH_NODES[nodeId];
+        readoutEl.textContent = spec.role;
+        edges.forEach((e) => {
+          const active = spec.edges.includes(e.id);
+          e.classList.toggle('is-active', active);
+          e.classList.toggle('is-dimmed', !active);
+          const isCi = e.classList.contains('arch-edge-ci');
+          const marker = active ? (isCi ? 'url(#arch-arrow-ci)' : 'url(#arch-arrow-accent)') : (isCi ? 'url(#arch-arrow-ci)' : 'url(#arch-arrow)');
+          e.setAttribute('marker-end', marker);
+          if (e.hasAttribute('marker-start')) e.setAttribute('marker-start', marker);
+        });
+      }
+
+      nodes.forEach((nodeEl) => {
+        const id = nodeEl.dataset.node;
+        nodeEl.addEventListener('mouseenter', () => {
+          if (!pinnedNode) setHighlight(id);
+        });
+        nodeEl.addEventListener('mouseleave', () => {
+          if (!pinnedNode) setHighlight(null);
+        });
+        nodeEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pinnedNode = pinnedNode === id ? null : id;
+          setHighlight(pinnedNode);
+        });
+        nodeEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pinnedNode = pinnedNode === id ? null : id;
+            setHighlight(pinnedNode);
+          }
+        });
+      });
+
+      wrap.querySelector('svg').addEventListener('click', () => {
+        if (pinnedNode) {
+          pinnedNode = null;
+          setHighlight(null);
+        }
+      });
+
+      return wrap;
+    }
+
+    function exportActiveSvg(svgType) {
+      const liveSvg = drawerMediaStage.querySelector('svg');
+      if (!liveSvg) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const tokenMap = {
+        'var(--bg)': styles.getPropertyValue('--bg').trim() || '#FAFAFA',
+        'var(--surface)': styles.getPropertyValue('--surface').trim() || '#FFFFFF',
+        'var(--tag-bg)': styles.getPropertyValue('--tag-bg').trim() || '#F4F4F5',
+        'var(--ink)': styles.getPropertyValue('--ink').trim() || '#111111',
+        'var(--ink-secondary)': styles.getPropertyValue('--ink-secondary').trim() || '#52525B',
+        'var(--ink-muted)': styles.getPropertyValue('--ink-muted').trim() || '#71717A',
+        'var(--border)': styles.getPropertyValue('--border').trim() || '#E4E4E7',
+        'var(--border-strong)': styles.getPropertyValue('--border-strong').trim() || '#D4D4D8',
+        'var(--accent)': styles.getPropertyValue('--accent').trim() || '#1D4ED8',
+        'var(--accent-soft)': styles.getPropertyValue('--accent-soft').trim() || '#EFF6FF',
+        'var(--chart-secondary)': styles.getPropertyValue('--chart-secondary').trim() || '#64748B',
+        'var(--ci-green)': styles.getPropertyValue('--ci-green').trim() || '#15803D'
+      };
+
+      const clone = liveSvg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.removeAttribute('class');
+      const hit = clone.querySelector('[data-hit-area]');
+      if (hit) hit.remove();
+      const hover = clone.querySelector('[data-hover-line]');
+      if (hover) hover.remove();
+
+      let serialized = new XMLSerializer().serializeToString(clone);
+      Object.entries(tokenMap).forEach(([token, resolved]) => {
+        serialized = serialized.split(token).join(resolved);
+      });
+
+      const themeSuffix = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const baseName = svgType === 'parking-arch' ? 'smart-parking-architecture' : 'swerve-vs-mecanum-chart';
+      const filename = `${baseName}-${themeSuffix}.svg`;
+
+      const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${filename}`);
+    }
+
+    /**
+     * Switches ONLY the media stage content, caption, counter, and active button states.
+     * Does NOT rebuild the drawer body or disturb the drawer scroll position.
+     */
+    function switchDrawerMedia(index) {
+      if (!activeProject || !activeProject.media || activeProject.media.length === 0) return;
+
+      const total = activeProject.media.length;
+      const safeIndex = ((index % total) + total) % total;
+      activeMediaIndex = safeIndex;
+      const item = activeProject.media[safeIndex];
+
+      // Update caption and counter in place
+      drawerMediaCounter.textContent = `${padTwo(safeIndex + 1)} / ${padTwo(total)}`;
+      drawerMediaCaption.textContent = item.caption;
+
+      // Toggle discrete Export SVG button only when an interactive SVG is active
+      const isInteractiveSvg = item.type === 'swerve-chart' || item.type === 'parking-arch';
+      const existingExport = drawerMediaControls.querySelector('.gallery-export-btn');
+      if (isInteractiveSvg) {
+        if (existingExport) existingExport.remove();
+        const expBtn = document.createElement('button');
+        expBtn.type = 'button';
+        expBtn.className = 'gallery-export-btn';
+        expBtn.textContent = 'Export SVG';
+        expBtn.addEventListener('click', () => exportActiveSvg(item.type));
+        drawerMediaControls.insertBefore(expBtn, drawerMediaControls.firstChild);
+      } else if (existingExport) {
+        existingExport.remove();
+      }
+
+      // Update active state on existing tab buttons without rebuilding them
+      drawerMediaControls.querySelectorAll('.gallery-tab-btn').forEach((btn) => {
+        const isSelected = Number(btn.dataset.idx) === safeIndex;
+        btn.classList.toggle('is-active', isSelected);
+        btn.setAttribute('aria-selected', String(isSelected));
+      });
+
+      // Swap stage node cleanly with subtle fade
+      drawerMediaStage.innerHTML = '';
+
+      if (item.type === 'swerve-chart') {
+        const chartNode = buildSwerveChart();
+        drawerMediaStage.appendChild(chartNode);
+        requestAnimationFrame(() => chartNode.classList.remove('is-fading'));
         return;
       }
 
-      const item = project.media[activeIndex] || project.media[0];
-      const fallbackHtml = `
-        <div class="gallery-placeholder" style="display: none;">
-          <span class="gallery-placeholder-tag">Media Slot · ${activeIndex + 1} / ${project.media.length}</span>
-          <span class="gallery-placeholder-path">${item.src}</span>
-          <span class="gallery-placeholder-note">Drop this file into your repository's assets/ folder to display.</span>
-        </div>
-      `;
+      if (item.type === 'parking-arch') {
+        const archNode = buildParkingArchDiagram();
+        drawerMediaStage.appendChild(archNode);
+        requestAnimationFrame(() => archNode.classList.remove('is-fading'));
+        return;
+      }
 
-      const mediaTag = item.type === 'video'
-        ? `<video src="${item.src}" autoplay loop muted playsinline onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>`
-        : `<img src="${item.src}" alt="${item.caption}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />`;
+      let mediaEl;
+      if (isVideoAsset(item.src)) {
+        mediaEl = document.createElement('video');
+        mediaEl.className = 'media-stage-item is-fading';
+        mediaEl.src = item.src;
+        mediaEl.autoplay = true;
+        mediaEl.loop = true;
+        mediaEl.muted = true;
+        mediaEl.playsInline = true;
+      } else {
+        mediaEl = document.createElement('img');
+        mediaEl.className = 'media-stage-item is-fading';
+        mediaEl.src = item.src;
+        mediaEl.alt = item.caption;
+      }
 
-      const navHtml = project.media.length > 1
-        ? `<div class="gallery-nav">${project.media.map((_, idx) => `
-            <button type="button" class="gallery-btn ${idx === activeIndex ? 'active' : ''}" data-idx="${idx}">0${idx + 1}</button>
-          `).join('')}</div>`
-        : '';
+      mediaEl.onerror = () => {
+        // Ensure this error still belongs to the currently selected media index
+        if (activeMediaIndex !== safeIndex) return;
+        const placeholder = buildBlueprintPlaceholder(item, safeIndex, total);
+        drawerMediaStage.innerHTML = '';
+        drawerMediaStage.appendChild(placeholder);
+        requestAnimationFrame(() => placeholder.classList.remove('is-fading'));
+      };
 
-      drawerMediaContainer.innerHTML = `
-        <div class="drawer-media-wrap">
-          ${mediaTag}
-          ${fallbackHtml}
-          <div class="gallery-footer">
-            <span class="gallery-caption">${item.caption}</span>
-            ${navHtml}
-          </div>
-        </div>
-      `;
-      drawerMediaContainer.style.display = 'block';
-
-      drawerMediaContainer.querySelectorAll('.gallery-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          renderGallery(project, Number(btn.dataset.idx));
-        });
-      });
+      drawerMediaStage.appendChild(mediaEl);
+      requestAnimationFrame(() => mediaEl.classList.remove('is-fading'));
     }
 
-    // Open Slide-Over Detail Drawer
+    function initDrawerGallery(project) {
+      if (!project.media || project.media.length === 0) {
+        drawerGallery.style.display = 'none';
+        drawerMediaStage.innerHTML = '';
+        drawerMediaControls.innerHTML = '';
+        return;
+      }
+
+      drawerGallery.style.display = 'block';
+      drawerMediaControls.innerHTML = '';
+
+      if (project.media.length > 1) {
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'gallery-btn';
+        prevBtn.textContent = '\u2190';
+        prevBtn.setAttribute('aria-label', 'Previous image');
+        prevBtn.addEventListener('click', () => switchDrawerMedia(activeMediaIndex - 1));
+        drawerMediaControls.appendChild(prevBtn);
+
+        project.media.forEach((_, idx) => {
+          const tabBtn = document.createElement('button');
+          tabBtn.type = 'button';
+          tabBtn.className = 'gallery-btn gallery-tab-btn';
+          tabBtn.dataset.idx = String(idx);
+          tabBtn.setAttribute('role', 'tab');
+          tabBtn.textContent = padTwo(idx + 1);
+          tabBtn.addEventListener('click', () => switchDrawerMedia(idx));
+          drawerMediaControls.appendChild(tabBtn);
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'gallery-btn';
+        nextBtn.textContent = '\u2192';
+        nextBtn.setAttribute('aria-label', 'Next image');
+        nextBtn.addEventListener('click', () => switchDrawerMedia(activeMediaIndex + 1));
+        drawerMediaControls.appendChild(nextBtn);
+      }
+
+      switchDrawerMedia(0);
+    }
+
     function openDrawer(project) {
+      activeProject = project;
+      activeMediaIndex = 0;
+
       drawerKicker.textContent = `${project.index} / ${project.categoryLabel} · ${project.year}${project.badge ? ' · ' + project.badge : ''}`;
       drawerTitle.textContent = project.title;
 
@@ -1543,7 +2465,7 @@
         drawerActions.style.display = 'none';
       }
 
-      renderGallery(project, 0);
+      initDrawerGallery(project);
 
       drawerOverview.textContent = project.overview;
 
@@ -1555,10 +2477,10 @@
         drawerContributionBlock.style.display = 'none';
       }
 
-      drawerImplementation.textContent = project.implementation;
-      drawerOutcomes.innerHTML = project.outcomes.map((item) => `<li>${item}</li>`).join('');
+      drawerHighlights.innerHTML = project.highlights.map((item) => `<li>${item}</li>`).join('');
       drawerTags.innerHTML = project.tags.map((t) => `<span class="tag">${t}</span>`).join('');
 
+      drawer.scrollTop = 0;
       backdrop.classList.add('open');
       drawer.classList.add('open');
       backdrop.setAttribute('aria-hidden', 'false');
@@ -1570,26 +2492,30 @@
       drawer.classList.remove('open');
       backdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      activeProject = null;
     }
 
     drawerClose.addEventListener('click', closeDrawer);
     backdrop.addEventListener('click', closeDrawer);
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      if (!drawer.classList.contains('open')) return;
+      if (e.key === 'Escape') {
         closeDrawer();
+      } else if (activeProject && activeProject.media && activeProject.media.length > 1) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          switchDrawerMedia(activeMediaIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          switchDrawerMedia(activeMediaIndex - 1);
+        }
       }
     });
 
-    // Category Filter Tabs
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Light / Dark Mode Toggle (Default: Light, persisted in localStorage)
+    /* =========================================================
+       THEME TOGGLE (DEFAULT: LIGHT, PERSISTED IN LOCALSTORAGE)
+       ========================================================= */
     const themeToggle = document.getElementById('theme-toggle');
     const rootEl = document.documentElement;
 
@@ -1610,7 +2536,9 @@
       }
     });
 
-    // Active Section Highlight on Scroll
+    /* =========================================================
+       ACTIVE SECTION HIGHLIGHT ON SCROLL
+       ========================================================= */
     const navLinks = document.querySelectorAll('.side-nav a');
     const sections = ['projects', 'leadership', 'skills-education']
       .map((id) => document.getElementById(id))
